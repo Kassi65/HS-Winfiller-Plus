@@ -1,0 +1,23 @@
+<Project>
+
+  <!--
+    Automatische Versionierung: Major.Minor werden hier gepflegt, Build und Revision ergeben sich bei
+    jedem Build aus dem Datum (Build = (Jahr - 2026) * 366 + Tag im Jahr, Revision = Minute des Tages).
+    Beispiel: 4.0.328.845 (24.11.2026, 14:05 Uhr)
+  -->
+  <PropertyGroup>
+    <HsMajor>4</HsMajor>
+    <HsMinor>0</HsMinor>
+    <HsBuild>$([MSBuild]::Add($([MSBuild]::Multiply($([MSBuild]::Subtract($([System.DateTime]::Now.Year), 2026)), 366)), $([System.DateTime]::Now.DayOfYear)))</HsBuild>
+    <HsRevision>$([System.Math]::Floor($([System.DateTime]::Now.TimeOfDay.TotalMinutes)))</HsRevision>
+    <Version>$(HsMajor).$(HsMinor).$(HsBuild).$(HsRevision)</Version>
+    <AssemblyVersion>$(Version)</AssemblyVersion>
+    <FileVersion>$(Version)</FileVersion>
+    <InformationalVersion>$(Version)</InformationalVersion>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <Company>HubeSoft</Company>
+    <Product>HS-Winfiller+</Product>
+    <Copyright>© HubeSoft 2000-2026</Copyright>
+  </PropertyGroup>
+
+</Project>

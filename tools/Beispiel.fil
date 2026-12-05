@@ -1,0 +1,12 @@
+'INCLUDE Beispiel.txt
+'Beispiel: Artikel in eine Eingabemaske eintragen
+fArtikelverwaltung
+P0.5
+S0
+K{TAB}
+S1
+K{TAB}{TAB}
+S2
+K{TAB}
+A05---
+K^s

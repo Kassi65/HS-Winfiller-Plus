@@ -1,0 +1,5 @@
+A-1001	Schraube M6x20	500	Stk	0,12	Lager 1
+A-1002	Mutter M6	800	Stk	0,05	Lager 1
+A-1003	Unterlegscheibe 6,4	1000	Stk	0,03	Lager 2
+A-1004	Kabelbinder 200 mm	250	Stk	0,08	
+A-1005	Schmierfett	12	kg	9,80	Lager 3
