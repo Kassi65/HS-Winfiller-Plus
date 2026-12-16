@@ -1,0 +1,5 @@
+A-1001	Screw M6x20	500	pcs	0.12	Store 1
+A-1002	Nut M6	800	pcs	0.05	Store 1
+A-1003	Washer 6.4	1000	pcs	0.03	Store 2
+A-1004	Cable tie 200 mm	250	pcs	0.08	
+A-1005	Grease	12	kg	9.80	Store 3

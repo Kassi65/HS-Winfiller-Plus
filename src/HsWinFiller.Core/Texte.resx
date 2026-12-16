@@ -1,0 +1,134 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Btn_ScriptOeffnen" xml:space="preserve"><value>Open script</value></data>
+  <data name="Tip_ScriptOeffnen" xml:space="preserve"><value>Load a command file (Ctrl+O)</value></data>
+  <data name="Btn_Speichern" xml:space="preserve"><value>Save</value></data>
+  <data name="Tip_ScriptSpeichern" xml:space="preserve"><value>Save the command file (Ctrl+S)</value></data>
+  <data name="Btn_SpeichernUnter" xml:space="preserve"><value>Save as</value></data>
+  <data name="Btn_TabelleOeffnen" xml:space="preserve"><value>Open table</value></data>
+  <data name="Btn_TabelleSpeichern" xml:space="preserve"><value>Save table</value></data>
+  <data name="Btn_ExcelImport" xml:space="preserve"><value>Excel import</value></data>
+  <data name="Btn_Hilfe" xml:space="preserve"><value>Help</value></data>
+  <data name="Design_System" xml:space="preserve"><value>System</value></data>
+  <data name="Design_Hell" xml:space="preserve"><value>Light</value></data>
+  <data name="Design_Dunkel" xml:space="preserve"><value>Dark</value></data>
+  <data name="Tip_Darstellung" xml:space="preserve"><value>Appearance</value></data>
+  <data name="Tip_Sprache" xml:space="preserve"><value>Language</value></data>
+  <data name="Sprache_System" xml:space="preserve"><value>Same as Windows</value></data>
+  <data name="Text_Zweck" xml:space="preserve"><value>Fills data entry forms from a tab-separated ASCII table.</value></data>
+  <data name="Lbl_Datentabelle" xml:space="preserve"><value>Data table:</value></data>
+  <data name="Tip_MausM" xml:space="preserve"><value>Remember the mouse position (Alt+M): move the mouse to the target spot, then press Alt+M</value></data>
+  <data name="Lbl_Aktuell" xml:space="preserve"><value>current: </value></data>
+  <data name="Tip_MausPos" xml:space="preserve"><value>Remembered position (Alt+M). Double-click inserts it into the script at the cursor (e.g. after M or m).</value></data>
+  <data name="Btn_MBefehl" xml:space="preserve"><value>Insert M command</value></data>
+  <data name="Lbl_TastenCodes" xml:space="preserve"><value>Key codes (click to insert the code into the script at the cursor)</value></data>
+  <data name="Lbl_Praefix" xml:space="preserve"><value>Prefix (1st character of a script line)</value></data>
+  <data name="Lbl_AlleBefehle" xml:space="preserve"><value>all commands: see Help</value></data>
+  <data name="Hinweis_Fenster" xml:space="preserve"><value>**W** = focus a window; e.g. WCalculator</value></data>
+  <data name="Hinweis_Pause" xml:space="preserve"><value>**P** = pause in s; e.g. P9</value></data>
+  <data name="Hinweis_Spalte" xml:space="preserve"><value>**S** = contents of column n; e.g. S1</value></data>
+  <data name="Hinweis_Zeile" xml:space="preserve"><value>**Z** = set the current row; e.g. Z3</value></data>
+  <data name="Hinweis_Warten" xml:space="preserve"><value>**F** = wait for a window and activate it; e.g. FCalculator</value></data>
+  <data name="Hinweis_Maus" xml:space="preserve"><value>**M** = mouse click (**m** = double) at x/y; e.g. M0012/0123</value></data>
+  <data name="Hinweis_Tasten" xml:space="preserve"><value>**K** = simulated typing; e.g. KHello world</value></data>
+  <data name="Hinweis_TastenWarten" xml:space="preserve"><value>**k** = like K, then “Delay after k”; e.g. k{TAB}</value></data>
+  <data name="Hinweis_Start" xml:space="preserve"><value>**R** = starts a program; e.g. Rcalc.exe</value></data>
+  <data name="Hinweis_Alternativ" xml:space="preserve"><value>**A** = fallback text if field empty; e.g. A02empty</value></data>
+  <data name="Hinweis_Bedingung" xml:space="preserve"><value>**x/X** = run only if column n matches; e.g. X02&gt;0</value></data>
+  <data name="Hinweis_Halt" xml:space="preserve"><value>**H** = breakpoint (run only up to here)</value></data>
+  <data name="Lbl_WarteStart" xml:space="preserve"><value>Delay at start:</value></data>
+  <data name="Lbl_WarteK" xml:space="preserve"><value>Delay after k:</value></data>
+  <data name="Lbl_WarteF" xml:space="preserve"><value>Delay for F:</value></data>
+  <data name="Lbl_Versuche" xml:space="preserve"><value>Attempts for F:</value></data>
+  <data name="Tip_WarteStart" xml:space="preserve"><value>Pause in seconds before the first command (single row / loop), e.g. to switch to the target program; STOP cancels it</value></data>
+  <data name="Tip_WarteK" xml:space="preserve"><value>Pause in seconds after every k command and every J repetition</value></data>
+  <data name="Tip_WarteF" xml:space="preserve"><value>Extra pause in seconds if the window is still missing after “Attempts for F” (and twice that)</value></data>
+  <data name="Tip_Versuche" xml:space="preserve"><value>Search attempts (20 ms each); cancelled after three times this number</value></data>
+  <data name="Chk_FehlerMelden" xml:space="preserve"><value>Report errors (window not found)</value></data>
+  <data name="Tip_FehlerMelden" xml:space="preserve"><value>If W, F or f do not find the window, the script always stops. When checked, a message is shown as well.</value></data>
+  <data name="Lbl_Script" xml:space="preserve"><value>Command script:</value></data>
+  <data name="Lbl_Protokoll" xml:space="preserve"><value>Log:</value></data>
+  <data name="Btn_Loeschen" xml:space="preserve"><value>Clear</value></data>
+  <data name="Btn_Zeilenweise" xml:space="preserve"><value>Single row</value></data>
+  <data name="Tip_Zeilenweise" xml:space="preserve"><value>Run the script for the current table row (Alt+Z)</value></data>
+  <data name="Btn_Schleife" xml:space="preserve"><value>As loop</value></data>
+  <data name="Tip_Schleife" xml:space="preserve"><value>Run the script for all rows starting at the current one (Alt+L)</value></data>
+  <data name="Btn_Stop" xml:space="preserve"><value>STOP</value></data>
+  <data name="Tip_Stop" xml:space="preserve"><value>Cancel (Alt+S; global: Pause key or Ctrl+Alt+X)</value></data>
+  <data name="Btn_Aufzeichnen" xml:space="preserve"><value>Record</value></data>
+  <data name="Tip_Aufzeichnen" xml:space="preserve"><value>Record typing in the target program as k lines into the script (after the cursor line).
+“Delay at start” applies first. End: Ctrl 3× or STOP. Mouse clicks and pauses are not recorded.</value></data>
+  <data name="Chk_Vordergrund" xml:space="preserve"><value>always on top</value></data>
+  <data name="Lbl_GeheZu" xml:space="preserve"><value>Go to row:</value></data>
+  <data name="Tip_GeheZu" xml:space="preserve"><value>Enter a row number, then press Enter</value></data>
+  <data name="Btn_Beenden" xml:space="preserve"><value>Exit</value></data>
+  <data name="Tip_Beenden" xml:space="preserve"><value>Exit the program (Alt+B)</value></data>
+  <data name="Fuss_NotAus" xml:space="preserve"><value>EMERGENCY STOP: Pause key or Ctrl+Alt+X</value></data>
+  <data name="Hilfe_Titel" xml:space="preserve"><value>Script commands</value></data>
+  <data name="Taste_Enter" xml:space="preserve"><value>Enter</value></data>
+  <data name="Taste_Tab" xml:space="preserve"><value>TAB</value></data>
+  <data name="Taste_Pos1" xml:space="preserve"><value>Home</value></data>
+  <data name="Taste_Ende" xml:space="preserve"><value>End</value></data>
+  <data name="Taste_BildAuf" xml:space="preserve"><value>PgUp</value></data>
+  <data name="Taste_BildAb" xml:space="preserve"><value>PgDn</value></data>
+  <data name="Taste_Links" xml:space="preserve"><value>left</value></data>
+  <data name="Taste_Rechts" xml:space="preserve"><value>right</value></data>
+  <data name="Taste_Hoch" xml:space="preserve"><value>up</value></data>
+  <data name="Taste_Runter" xml:space="preserve"><value>down</value></data>
+  <data name="Taste_Einfg" xml:space="preserve"><value>Ins</value></data>
+  <data name="Taste_Entf" xml:space="preserve"><value>Del</value></data>
+  <data name="Taste_Esc" xml:space="preserve"><value>ESC</value></data>
+  <data name="Taste_Rueck" xml:space="preserve"><value>Bksp</value></data>
+  <data name="Taste_Shift" xml:space="preserve"><value>Shift</value></data>
+  <data name="Taste_Strg" xml:space="preserve"><value>Ctrl</value></data>
+  <data name="Taste_Alt" xml:space="preserve"><value>Alt</value></data>
+  <data name="Tip_Umschalttaste" xml:space="preserve"><value>{0}  = {1} held for the next key, e.g. {0}a</value></data>
+  <data name="Filter_Script" xml:space="preserve"><value>Command file (*.fil)|*.fil|All files (*.*)|*.*</value></data>
+  <data name="Filter_Daten" xml:space="preserve"><value>Tab-separated (*.txt;*.dat)|*.txt;*.dat|All files (*.*)|*.*</value></data>
+  <data name="Filter_Text" xml:space="preserve"><value>Text file (*.txt)|*.txt</value></data>
+  <data name="Dlg_ScriptLaden" xml:space="preserve"><value>Load command file...</value></data>
+  <data name="Dlg_ScriptSpeichern" xml:space="preserve"><value>Save command file...</value></data>
+  <data name="Dlg_DatenLaden" xml:space="preserve"><value>Load data file...</value></data>
+  <data name="Dlg_DatenSpeichern" xml:space="preserve"><value>Save data file...</value></data>
+  <data name="Dlg_ExcelLaden" xml:space="preserve"><value>Load Excel sheet...</value></data>
+  <data name="Dlg_ProtokollSpeichern" xml:space="preserve"><value>Save log...</value></data>
+  <data name="Datei_Protokoll" xml:space="preserve"><value>HS-Winfiller-log.txt</value></data>
+  <data name="Frage_ScriptAendern" xml:space="preserve"><value>You have changed the command script.
+Do you want to save the changes?</value></data>
+  <data name="Frage_DatenAendern" xml:space="preserve"><value>You have changed the data table.
+Do you want to save the changes?</value></data>
+  <data name="Titel_Aenderungen" xml:space="preserve"><value>Save changes?</value></data>
+  <data name="Frage_TabelleErsetzen" xml:space="preserve"><value>Replace the data table and discard your changes?</value></data>
+  <data name="Frage_ImportSpeichern" xml:space="preserve"><value>Table imported.
+Save it as a text file?
+{0}</value></data>
+  <data name="Fehler_Laden" xml:space="preserve"><value>Error while loading</value></data>
+  <data name="Fehler_Speichern" xml:space="preserve"><value>Error while saving</value></data>
+  <data name="Fehler_Excel" xml:space="preserve"><value>Error during Excel import</value></data>
+  <data name="Fehler_Aufzeichnung" xml:space="preserve"><value>Recording error</value></data>
+  <data name="Pos_Keine" xml:space="preserve"><value>Row: - / column: -   (no data table loaded)</value></data>
+  <data name="Pos" xml:space="preserve"><value>Row: {0} / column: {1}   (table: {2} rows)</value></data>
+  <data name="Log_WarteStart" xml:space="preserve"><value>Delay at start: {0} s ...</value></data>
+  <data name="Log_Schleife" xml:space="preserve"><value>=== Loop from row {0} ===</value></data>
+  <data name="Log_Zeile" xml:space="preserve"><value>=== Row {0} ===</value></data>
+  <data name="Status_Haltepunkt" xml:space="preserve"><value>Breakpoint - last command: {0}</value></data>
+  <data name="Status_AbbruchGrund" xml:space="preserve"><value>Cancelled: {0} - last command: {1}</value></data>
+  <data name="Status_Abbruch" xml:space="preserve"><value>Cancelled - last command: {0}</value></data>
+  <data name="Status_Fertig" xml:space="preserve"><value>Done - last command: {0}</value></data>
+  <data name="Log_Aufzeichnung" xml:space="preserve"><value>=== Recording ===</value></data>
+  <data name="Rec_StartetIn" xml:space="preserve"><value>Recording starts in {0} s … please switch to the target program</value></data>
+  <data name="Rec_Laeuft" xml:space="preserve"><value>Recording  –  to end: Ctrl 3× (or STOP)</value></data>
+  <data name="Log_AufzeichnungEnde" xml:space="preserve"><value>Recording finished (lines: {0})</value></data>
+  <data name="Log_Maus" xml:space="preserve"><value>Mouse position: {0}</value></data>
+  <data name="Msg_LetzteZeile" xml:space="preserve"><value>The last row of the table has been processed.</value></data>
+  <data name="Msg_Haltepunkt" xml:space="preserve"><value>Breakpoint reached</value></data>
+  <data name="Err_Fenster" xml:space="preserve"><value>Window not found ({0})</value></data>
+  <data name="Msg_Zeilennummer" xml:space="preserve"><value>Row number reached ({0})</value></data>
+  <data name="Err_Sprungmarke" xml:space="preserve"><value>Label :{0} not found!</value></data>
+  <data name="Err_Hook" xml:space="preserve"><value>The keyboard hook could not be installed (Win32 error {0}).</value></data>
+  <data name="Err_Tasten" xml:space="preserve"><value>The keys could not be sent (Win32 error {0}). If the target program runs with administrator rights, HS-Winfiller+ must also be started as administrator.</value></data>
+</root>

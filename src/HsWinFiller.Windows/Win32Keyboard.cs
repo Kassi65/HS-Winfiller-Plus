@@ -82,8 +82,7 @@ public sealed class Win32Keyboard : IKeyboard
     {
         if (SendInput((uint)inputs.Length, inputs, Marshal.SizeOf<INPUT>()) == 0)
             throw new InvalidOperationException(
-                $"Tasten konnten nicht gesendet werden (Win32-Fehler {Marshal.GetLastWin32Error()}). " +
-                "Läuft das Zielprogramm mit Administratorrechten, muss HS-Winfiller+ ebenfalls als Administrator gestartet werden.");
+                Texte.F("Err_Tasten", Marshal.GetLastWin32Error()));
     }
 
     private static INPUT Key(ushort vk, bool up)

@@ -70,15 +70,17 @@
             <DockPanel.Resources>
                 <Style TargetType="ui:Button" BasedOn="{StaticResource BarButton}" />
             </DockPanel.Resources>
-            <ui:Button Content="Script öffnen" Icon="{ui:SymbolIcon FolderOpen24}" Command="{Binding OpenScriptCommand}" Margin="0,0,6,0" ToolTip="Befehlsdatei laden (Strg+O)" />
-            <ui:Button Content="Speichern" Icon="{ui:SymbolIcon Save24}" Command="{Binding SaveScriptCommand}" Margin="0,0,6,0" ToolTip="Befehlsdatei speichern (Strg+S)" />
-            <ui:Button Content="Speichern unter" Command="{Binding SaveScriptAsCommand}" Margin="0,0,18,0" />
-            <ui:Button Content="Tabelle öffnen" Icon="{ui:SymbolIcon Table24}" Command="{Binding OpenDataCommand}" Margin="0,0,6,0" />
-            <ui:Button Content="Tabelle speichern" Icon="{ui:SymbolIcon Save24}" Command="{Binding SaveDataCommand}" Margin="0,0,6,0" />
-            <ui:Button Content="Excel-Import" Icon="{ui:SymbolIcon ArrowImport24}" Command="{Binding ImportExcelCommand}" Margin="0,0,6,0" />
+            <ui:Button Content="{local:T Btn_ScriptOeffnen}" Icon="{ui:SymbolIcon FolderOpen24}" Command="{Binding OpenScriptCommand}" Margin="0,0,6,0" ToolTip="{local:T Tip_ScriptOeffnen}" />
+            <ui:Button Content="{local:T Btn_Speichern}" Icon="{ui:SymbolIcon Save24}" Command="{Binding SaveScriptCommand}" Margin="0,0,6,0" ToolTip="{local:T Tip_ScriptSpeichern}" />
+            <ui:Button Content="{local:T Btn_SpeichernUnter}" Command="{Binding SaveScriptAsCommand}" Margin="0,0,18,0" />
+            <ui:Button Content="{local:T Btn_TabelleOeffnen}" Icon="{ui:SymbolIcon Table24}" Command="{Binding OpenDataCommand}" Margin="0,0,6,0" />
+            <ui:Button Content="{local:T Btn_TabelleSpeichern}" Icon="{ui:SymbolIcon Save24}" Command="{Binding SaveDataCommand}" Margin="0,0,6,0" />
+            <ui:Button Content="{local:T Btn_ExcelImport}" Icon="{ui:SymbolIcon ArrowImport24}" Command="{Binding ImportExcelCommand}" Margin="0,0,6,0" />
 
-            <ui:Button DockPanel.Dock="Right" Content="Hilfe" Icon="{ui:SymbolIcon QuestionCircle24}" Click="OnHelp" />
-            <ComboBox DockPanel.Dock="Right" x:Name="ThemeBox" SelectedIndex="{Binding ThemeIndex}" Width="120" Margin="0,0,8,0" ToolTip="Darstellung" />
+            <ui:Button DockPanel.Dock="Right" Content="{local:T Btn_Hilfe}" Icon="{ui:SymbolIcon QuestionCircle24}" Click="OnHelp" />
+            <ComboBox DockPanel.Dock="Right" x:Name="ThemeBox" SelectedIndex="{Binding ThemeIndex}" DisplayMemberPath="Label" Width="120" Margin="0,0,8,0" ToolTip="{local:T Tip_Darstellung}" />
+            <ui:Button DockPanel.Dock="Right" Icon="{ui:SymbolIcon Globe24}" Margin="0,0,8,0" Click="OnLanguage" IsEnabled="{Binding IsIdle}"
+                       ToolTip="{local:T Tip_Sprache}" AutomationProperties.Name="{local:T Tip_Sprache}" />
         </DockPanel>
 
         <Grid Grid.Row="2" Margin="12,0,12,8">
@@ -98,9 +100,9 @@
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <StackPanel VerticalAlignment="Center">
-                    <TextBlock Text="Tool zum Füllen von Datenmasken aus einer TAB-getrennten ASCII-Tabelle." Opacity="0.7" />
+                    <TextBlock Text="{local:T Text_Zweck}" Opacity="0.7" TextTrimming="CharacterEllipsis" />
                     <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
-                        <TextBlock Text="Datentabelle:" Style="{StaticResource SectionLabel}" Margin="0" />
+                        <TextBlock Text="{local:T Lbl_Datentabelle}" Style="{StaticResource SectionLabel}" Margin="0" />
                         <TextBlock Text="{Binding DataPath}" Margin="8,0,0,0" Opacity="0.65" TextTrimming="CharacterEllipsis" MaxWidth="560" />
                         <TextBlock Text=" *" Visibility="{Binding DataDirty, Converter={x:Static local:BoolToVisibility.Instance}}" />
                     </StackPanel>
@@ -109,16 +111,16 @@
                 <Border Grid.Column="1" Style="{StaticResource Card}" Padding="8,6">
                     <StackPanel Orientation="Horizontal">
                         <ui:Button Style="{StaticResource BarButton}" Content="M" FontWeight="Bold" Width="40" Command="{Binding CaptureMouseCommand}"
-                                   ToolTip="Mausposition merken (Alt+M): Maus auf die Zielstelle bewegen, dann Alt+M drücken" />
+                                   ToolTip="{local:T Tip_MausM}" />
                         <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
                             <TextBlock FontSize="11" Opacity="0.65">
-                                <Run Text="aktuell: " /><Run Text="{Binding LiveMousePos, Mode=OneWay}" FontFamily="Cascadia Mono, Consolas" />
+                                <Run Text="{local:T Lbl_Aktuell}" /><Run Text="{Binding LiveMousePos, Mode=OneWay}" FontFamily="Cascadia Mono, Consolas" />
                             </TextBlock>
                             <TextBlock Text="{Binding MousePosText, TargetNullValue=xy-MousePos}" FontFamily="Cascadia Mono, Consolas" FontSize="16"
                                        FontWeight="SemiBold" Cursor="Hand" MouseLeftButtonDown="OnMousePosClick"
-                                       ToolTip="Gemerkte Position (Alt+M). Doppelklick fügt sie an der Cursorposition ins Script ein (z.B. hinter M oder m)." />
+                                       ToolTip="{local:T Tip_MausPos}" />
                         </StackPanel>
-                        <ui:Button Style="{StaticResource BarButton}" Content="M-Befehl einfügen" Margin="10,0,0,0" Click="OnInsertMouseCommand" />
+                        <ui:Button Style="{StaticResource BarButton}" Content="{local:T Btn_MBefehl}" Margin="10,0,0,0" Click="OnInsertMouseCommand" />
                     </StackPanel>
                 </Border>
             </Grid>
@@ -142,7 +144,7 @@
             <Border Grid.Row="3" Style="{StaticResource Card}" Margin="0,0,0,8">
                 <DockPanel>
                     <TextBlock DockPanel.Dock="Top" Style="{StaticResource SectionLabel}"
-                               Text="Tasten-Codes (Klick fügt den Code an der Cursorposition im Script ein)" />
+                               Text="{local:T Lbl_TastenCodes}" />
                     <WrapPanel x:Name="KeyPalette" />
                 </DockPanel>
             </Border>
@@ -195,22 +197,22 @@
                     </Border>
 
                     <StackPanel Grid.Column="0" Margin="0,0,16,0">
-                        <TextBlock Style="{StaticResource SectionLabel}" Text="Präfix (1. Zeichen der Scriptzeile)" />
-                        <TextBlock Style="{StaticResource Hint}"><Bold>W</Bold> = Auto-Fokus auf Fenster; Bsp.: WRechner</TextBlock>
-                        <TextBlock Style="{StaticResource Hint}"><Bold>P</Bold> = Pause in s; Bsp.: P9</TextBlock>
-                        <TextBlock Style="{StaticResource Hint}"><Bold>S</Bold> = Spalteninhalt der n-ten Spalte; Bsp.: S1</TextBlock>
-                        <TextBlock Style="{StaticResource Hint}"><Bold>Z</Bold> = aktuelle Zeile neu festlegen; Bsp.: Z3</TextBlock>
-                        <TextBlock Style="{StaticResource Hint}"><Bold>F</Bold> = warte auf Fenster und aktiviere; Bsp.: FRechner</TextBlock>
-                        <TextBlock Style="{StaticResource Hint}"><Bold>M</Bold> = Mausklick (<Bold>m</Bold> = doppelt) auf xyPos; Bsp.: M0012/0123</TextBlock>
+                        <TextBlock Style="{StaticResource SectionLabel}" Text="{local:T Lbl_Praefix}" />
+                        <TextBlock Style="{StaticResource Hint}" local:Rich.Text="{local:T Hinweis_Fenster}" />
+                        <TextBlock Style="{StaticResource Hint}" local:Rich.Text="{local:T Hinweis_Pause}" />
+                        <TextBlock Style="{StaticResource Hint}" local:Rich.Text="{local:T Hinweis_Spalte}" />
+                        <TextBlock Style="{StaticResource Hint}" local:Rich.Text="{local:T Hinweis_Zeile}" />
+                        <TextBlock Style="{StaticResource Hint}" local:Rich.Text="{local:T Hinweis_Warten}" />
+                        <TextBlock Style="{StaticResource Hint}" local:Rich.Text="{local:T Hinweis_Maus}" />
                     </StackPanel>
                     <StackPanel Grid.Column="1" Margin="0,0,16,0">
-                        <TextBlock Style="{StaticResource SectionLabel}" Text="alle Befehle: siehe Hilfe" Opacity="0.7" />
-                        <TextBlock Style="{StaticResource Hint}"><Bold>K</Bold> = simulierte Tastatureingabe; Bsp.: KHallo Welt</TextBlock>
-                        <TextBlock Style="{StaticResource Hint}"><Bold>k</Bold> = wie K, danach „Wartezeit bei k“; Bsp.: k{TAB}</TextBlock>
-                        <TextBlock Style="{StaticResource Hint}"><Bold>R</Bold> = startet das Programm; Bsp.: Rcalc.exe</TextBlock>
-                        <TextBlock Style="{StaticResource Hint}"><Bold>A</Bold> = Alternativwert, wenn Feld leer; Bsp.: A02leer</TextBlock>
-                        <TextBlock Style="{StaticResource Hint}"><Bold>x/X</Bold> = nur ausführen, wenn Wert Sn &gt; RelWert; Bsp.: X02&gt;0</TextBlock>
-                        <TextBlock Style="{StaticResource Hint}"><Bold>H</Bold> = Haltepunkt (nur bis hier ausführen)</TextBlock>
+                        <TextBlock Style="{StaticResource SectionLabel}" Text="{local:T Lbl_AlleBefehle}" Opacity="0.7" />
+                        <TextBlock Style="{StaticResource Hint}" local:Rich.Text="{local:T Hinweis_Tasten}" />
+                        <TextBlock Style="{StaticResource Hint}" local:Rich.Text="{local:T Hinweis_TastenWarten}" />
+                        <TextBlock Style="{StaticResource Hint}" local:Rich.Text="{local:T Hinweis_Start}" />
+                        <TextBlock Style="{StaticResource Hint}" local:Rich.Text="{local:T Hinweis_Alternativ}" />
+                        <TextBlock Style="{StaticResource Hint}" local:Rich.Text="{local:T Hinweis_Bedingung}" />
+                        <TextBlock Style="{StaticResource Hint}" local:Rich.Text="{local:T Hinweis_Halt}" />
                     </StackPanel>
                     </Grid>
 
@@ -237,27 +239,27 @@
                             <RowDefinition Height="Auto" />
                             <RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
-                        <TextBlock Grid.Row="0" Text="Wartezeit bei Start:" VerticalAlignment="Center" Margin="0,0,8,4" />
+                        <TextBlock Grid.Row="0" Text="{local:T Lbl_WarteStart}" VerticalAlignment="Center" Margin="0,0,8,4" />
                         <TextBox Grid.Row="0" Grid.Column="1" Margin="0,0,0,4"
                                  Text="{Binding StartDelaySeconds, Converter={x:Static local:NumberConverter.Instance}, UpdateSourceTrigger=LostFocus}"
-                                 ToolTip="Pause in Sekunden vor dem ersten Befehl (Zeilenweise / als Schleife), z.B. um zum Zielprogramm zu wechseln; mit STOP abbrechbar" />
+                                 ToolTip="{local:T Tip_WarteStart}" />
                         <TextBlock Grid.Row="0" Grid.Column="2" Text="s" VerticalAlignment="Center" Margin="6,0,0,4" />
-                        <TextBlock Grid.Row="1" Text="Wartezeit bei k:" VerticalAlignment="Center" Margin="0,0,8,4" />
+                        <TextBlock Grid.Row="1" Text="{local:T Lbl_WarteK}" VerticalAlignment="Center" Margin="0,0,8,4" />
                         <TextBox Grid.Row="1" Grid.Column="1" Margin="0,0,0,4"
                                  Text="{Binding KeyDelaySeconds, Converter={x:Static local:NumberConverter.Instance}, UpdateSourceTrigger=LostFocus}"
-                                 ToolTip="Pause in Sekunden nach jedem k-Befehl und jeder J-Wiederholung" />
+                                 ToolTip="{local:T Tip_WarteK}" />
                         <TextBlock Grid.Row="1" Grid.Column="2" Text="s" VerticalAlignment="Center" Margin="6,0,0,4" />
-                        <TextBlock Grid.Row="2" Text="Wartezeit bei F:" VerticalAlignment="Center" Margin="0,0,8,4" />
+                        <TextBlock Grid.Row="2" Text="{local:T Lbl_WarteF}" VerticalAlignment="Center" Margin="0,0,8,4" />
                         <TextBox Grid.Row="2" Grid.Column="1" Margin="0,0,0,4"
                                  Text="{Binding WindowWaitSeconds, Converter={x:Static local:NumberConverter.Instance}, UpdateSourceTrigger=LostFocus}"
-                                 ToolTip="Zusätzliche Pause in Sekunden, wenn das Fenster nach „Versuche bei F“ (und dem Doppelten) noch nicht da ist" />
+                                 ToolTip="{local:T Tip_WarteF}" />
                         <TextBlock Grid.Row="2" Grid.Column="2" Text="s" VerticalAlignment="Center" Margin="6,0,0,4" />
-                        <TextBlock Grid.Row="3" Text="Versuche bei F:" VerticalAlignment="Center" Margin="0,0,8,4" />
+                        <TextBlock Grid.Row="3" Text="{local:T Lbl_Versuche}" VerticalAlignment="Center" Margin="0,0,8,4" />
                         <TextBox Grid.Row="3" Grid.Column="1" Margin="0,0,0,4"
                                  Text="{Binding WindowRetries, Converter={x:Static local:NumberConverter.Instance}, UpdateSourceTrigger=LostFocus}"
-                                 ToolTip="Suchversuche (je 20 ms); nach dem Dreifachen wird abgebrochen" />
-                        <CheckBox Grid.Row="4" Grid.ColumnSpan="4" Content="Fehler melden (Fenster nicht gefunden)" IsChecked="{Binding ReportWindowNotFound}"
-                                  ToolTip="Findet W, F oder f das Fenster nicht, stoppt das Script immer. Mit Haken erscheint zusätzlich eine Meldung." />
+                                 ToolTip="{local:T Tip_Versuche}" />
+                        <CheckBox Grid.Row="4" Grid.ColumnSpan="4" Content="{local:T Chk_FehlerMelden}" IsChecked="{Binding ReportWindowNotFound}"
+                                  ToolTip="{local:T Tip_FehlerMelden}" />
                     </Grid>
                 </Grid>
             </Border>
@@ -275,7 +277,7 @@
                 </Grid.RowDefinitions>
 
                 <DockPanel Grid.Column="0">
-                    <TextBlock Text="Befehlsscript:" Style="{StaticResource SectionLabel}" />
+                    <TextBlock Text="{local:T Lbl_Script}" Style="{StaticResource SectionLabel}" />
                     <TextBlock Text="{Binding CurrentCommand}" Margin="12,0,0,6" Foreground="{DynamicResource SystemFillColorCriticalBrush}"
                                FontFamily="Cascadia Mono, Consolas" TextTrimming="CharacterEllipsis" />
                 </DockPanel>
@@ -294,9 +296,9 @@
                 <GridSplitter Grid.Row="1" Grid.Column="1" Width="8" HorizontalAlignment="Stretch" Background="Transparent" />
 
                 <DockPanel Grid.Column="2">
-                    <ui:Button DockPanel.Dock="Right" Content="Speichern" Padding="8,2" FontSize="11" Command="{Binding SaveLogCommand}" Margin="4,0,0,4" />
-                    <ui:Button DockPanel.Dock="Right" Content="Löschen" Padding="8,2" FontSize="11" Command="{Binding ClearLogCommand}" Margin="0,0,0,4" />
-                    <TextBlock Text="Protokoll:" Style="{StaticResource SectionLabel}" />
+                    <ui:Button DockPanel.Dock="Right" Content="{local:T Btn_Speichern}" Padding="8,2" FontSize="11" Command="{Binding SaveLogCommand}" Margin="4,0,0,4" />
+                    <ui:Button DockPanel.Dock="Right" Content="{local:T Btn_Loeschen}" Padding="8,2" FontSize="11" Command="{Binding ClearLogCommand}" Margin="0,0,0,4" />
+                    <TextBlock Text="{local:T Lbl_Protokoll}" Style="{StaticResource SectionLabel}" />
                 </DockPanel>
                 <ListBox x:Name="LogList" Grid.Row="1" Grid.Column="2" ItemsSource="{Binding Log}" FontFamily="Cascadia Mono, Consolas" FontSize="12" />
             </Grid>
@@ -317,33 +319,33 @@
                 </Grid.RowDefinitions>
 
                 <StackPanel Orientation="Horizontal">
-                    <ui:Button Content="Zeilenweise" Icon="{ui:SymbolIcon Play24}" Appearance="Primary" Command="{Binding RunRowCommand}" Height="44" Margin="0,0,8,0"
-                               ToolTip="Script für die aktuelle Tabellenzeile ausführen (Alt+Z)" />
-                    <ui:Button Content="als Schleife" Icon="{ui:SymbolIcon ArrowRepeatAll24}" Appearance="Primary" Command="{Binding RunAllCommand}" Height="44" Margin="0,0,8,0"
-                               ToolTip="Script für alle Tabellenzeilen ab der aktuellen ausführen (Alt+L)" />
-                    <ui:Button Content="STOP" Icon="{ui:SymbolIcon Stop24}" Appearance="Danger" Command="{Binding StopCommand}" Height="44" Width="110"
-                               ToolTip="Abbrechen (Alt+S; global: Taste Pause oder Strg+Alt+X)" />
-                    <ui:Button Content="Aufzeichnen" Appearance="Primary" Command="{Binding RecordCommand}" Height="44" Margin="8,0,0,0"
-                               ToolTip="Tastatureingaben im Zielprogramm als k-Zeilen ins Script aufzeichnen (hinter der Cursorzeile).&#x0a;Vorher gilt „Wartezeit bei Start“. Ende: 3× Strg oder STOP. Mausklicks und Pausen werden nicht aufgenommen.">
+                    <ui:Button Content="{local:T Btn_Zeilenweise}" Icon="{ui:SymbolIcon Play24}" Appearance="Primary" Command="{Binding RunRowCommand}" Height="44" Margin="0,0,8,0"
+                               ToolTip="{local:T Tip_Zeilenweise}" />
+                    <ui:Button Content="{local:T Btn_Schleife}" Icon="{ui:SymbolIcon ArrowRepeatAll24}" Appearance="Primary" Command="{Binding RunAllCommand}" Height="44" Margin="0,0,8,0"
+                               ToolTip="{local:T Tip_Schleife}" />
+                    <ui:Button Content="{local:T Btn_Stop}" Icon="{ui:SymbolIcon Stop24}" Appearance="Danger" Command="{Binding StopCommand}" Height="44" MinWidth="110"
+                               ToolTip="{local:T Tip_Stop}" />
+                    <ui:Button Content="{local:T Btn_Aufzeichnen}" Appearance="Primary" Command="{Binding RecordCommand}" Height="44" Margin="8,0,0,0"
+                               ToolTip="{local:T Tip_Aufzeichnen}">
                         <ui:Button.Icon>
                             <ui:SymbolIcon Symbol="Record24" Filled="True" Foreground="#FFFF4D4F" />
                         </ui:Button.Icon>
                     </ui:Button>
-                    <CheckBox Content="immer im Vordergrund" IsChecked="{Binding AlwaysOnTop}" Margin="16,0,0,0" VerticalAlignment="Center" />
+                    <CheckBox Content="{local:T Chk_Vordergrund}" IsChecked="{Binding AlwaysOnTop}" Margin="16,0,0,0" VerticalAlignment="Center" />
                 </StackPanel>
 
                 <StackPanel Grid.Column="1" Margin="20,0,0,0" VerticalAlignment="Center">
                     <TextBlock Text="{Binding PositionText}" FontWeight="SemiBold" />
                     <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
-                        <TextBlock Text="Gehe zu Zeile:" VerticalAlignment="Center" Margin="0,0,8,0" />
-                        <TextBox x:Name="GoToBox" Width="70" KeyDown="OnGoToKeyDown" ToolTip="Zeilennummer eingeben, Enter" />
+                        <TextBlock Text="{local:T Lbl_GeheZu}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                        <TextBox x:Name="GoToBox" Width="70" KeyDown="OnGoToKeyDown" ToolTip="{local:T Tip_GeheZu}" />
                     </StackPanel>
                 </StackPanel>
 
-                <ui:Button Grid.Column="2" Style="{StaticResource BarButton}" Content="Beenden" Icon="{ui:SymbolIcon Dismiss24}" Height="44" Click="OnExit" ToolTip="Programm beenden (Alt+B)" />
+                <ui:Button Grid.Column="2" Style="{StaticResource BarButton}" Content="{local:T Btn_Beenden}" Icon="{ui:SymbolIcon Dismiss24}" Height="44" Click="OnExit" ToolTip="{local:T Tip_Beenden}" />
 
                 <TextBlock Grid.Row="1" Grid.ColumnSpan="3" Margin="0,8,0,0" Opacity="0.55" FontSize="11"
-                           Text="{x:Static local:MainViewModelInfo.Footer}" />
+                           Text="{Binding FooterText}" />
             </Grid>
         </Border>
     </Grid>

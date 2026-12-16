@@ -1,0 +1,5 @@
+A-1001	Vis M6x20	500	pce	0,12	Stock 1
+A-1002	Écrou M6	800	pce	0,05	Stock 1
+A-1003	Rondelle 6,4	1000	pce	0,03	Stock 2
+A-1004	Collier de serrage 200 mm	250	pce	0,08	
+A-1005	Graisse	12	kg	9,80	Stock 3

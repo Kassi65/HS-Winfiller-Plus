@@ -1,56 +1,59 @@
 # HS-Winfiller+
 
-**Tastatur-Makro-Abspieler für Windows.** HS-Winfiller+ trägt Daten aus einer Tabelle automatisch in die Eingabemasken anderer Windows-Programme ein. Es tippt die Werte so ein, als säße jemand an der Tastatur. Gesteuert wird das über ein einfaches Befehlsscript (`.fil`), das für jede Tabellenzeile einmal abgearbeitet wird.
+**English** · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md)
 
-![Hauptfenster](docs/img/hauptfenster.png)
+**Keyboard macro player for Windows.** HS-Winfiller+ automatically enters data from a table into the input forms of other Windows programs. It types the values as if someone were sitting at the keyboard. It is controlled by a simple command script (`.fil`) that is processed once for every table row.
 
-## Funktionen
+![Main window](docs/img/hauptfenster_en.png)
 
-- Datentabelle als Tab-getrennte Textdatei oder Excel-Import (`.xlsx`/`.xls`, Excel muss nicht installiert sein)
-- Zeilenorientierte Scriptsprache: Tasten und Sondertasten senden, Spalteninhalte eintippen, auf Fenster warten, Mausklicks, Bedingungen, Sprünge, Variablen
-- Aufzeichnung von Tastatureingaben als Script
-- Editor mit Syntaxhervorhebung, Anzeige der laufenden Zeile und Protokoll
-- Not-Aus jederzeit mit der Taste **Pause** oder **Strg+Alt+X**
-- Portabel: eine einzige EXE, keine Installation
-- Nachfolger von HS_WinFiller 1.x (VB6); vorhandene Scripts und Datendateien laufen weiter
+## Features
 
-## Beispiel
+- Data table as a tab-separated text file or Excel import (`.xlsx`/`.xls`, Excel does not have to be installed)
+- Line-based script language: send keys and special keys, type column contents, wait for windows, mouse clicks, conditions, jumps, variables
+- Record keyboard input as a script
+- Editor with syntax highlighting, display of the running line, and a log
+- User interface in English, German, Spanish and French: follows the Windows language on the first start and can be switched at any time (globe button)
+- Emergency stop at any time with the **Pause** key or **Ctrl+Alt+X**
+- Portable: a single EXE, no installation
+- Successor of HS_WinFiller 1.x (VB6); existing scripts and data files keep working
+
+## Example
 
 ```
-'INCLUDE Beispiel.txt
-fArtikelverwaltung
+'INCLUDE Example.txt
+fItem management
 S0
 K{TAB}
 S1
 K{ENTER}
 ```
 
-Wartet auf ein Fenster, dessen Titel „Artikelverwaltung“ enthält, tippt Spalte 0 ein, drückt Tab, tippt Spalte 1 ein und drückt Enter. Das passiert für jede Zeile der Tabelle.
+Waits for a window whose title contains “Item management”, types column 0, presses Tab, types column 1 and presses Enter. This happens for every row of the table.
 
-Alle Befehle stehen in der [Anleitung (PDF)](docs/HS-Winfiller+_Anleitung.pdf) und im Programm unter „Hilfe“.
+All commands are described in the [manual (PDF)](docs/HS-Winfiller+_Manual.pdf) and in the program under “Help”. The manual is also available in [German](docs/HS-Winfiller+_Anleitung.pdf), [Spanish](docs/HS-Winfiller+_Guia.pdf) and [French](docs/HS-Winfiller+_Guide.pdf).
 
-## Bauen
+## Building
 
-Voraussetzung: Windows 10/11 und das [.NET 10 SDK](https://dotnet.microsoft.com/download).
+Requirements: Windows 10/11 and the [.NET 10 SDK](https://dotnet.microsoft.com/download).
 
 ```
-dotnet test                                                        # bauen und Tests ausführen
-dotnet run --project src/HsWinFiller.App -- tools/Beispiel.fil     # aus dem Quellcode starten
+dotnet test                                                        # build and run the tests
+dotnet run --project src/HsWinFiller.App -- tools/Example.fil      # run from source
 dotnet publish src/HsWinFiller.App -c Release -r win-x64 -o publish   # portable EXE
 ```
 
-Die veröffentlichte Datei `publish/HS-WinfillerPlus.exe` wird für die Weitergabe in `HS-Winfiller+.exe` umbenannt.
+The published file `publish/HS-WinfillerPlus.exe` is renamed to `HS-Winfiller+.exe` for distribution.
 
-## Aufbau
+## Structure
 
-| Projekt | Inhalt |
+| Project | Contents |
 |---|---|
-| `src/HsWinFiller.Core` | Script-Parser und -Interpreter, Datentabelle, Excel-Import, Aufzeichnung; ohne Oberfläche und ohne Win32-Zugriffe |
-| `src/HsWinFiller.Windows` | Tastatur, Maus, Fenster, Tastatur-Hook und Einstellungen über Win32 |
-| `src/HsWinFiller.App` | WPF-Oberfläche (WPF-UI, AvalonEdit, CommunityToolkit.Mvvm) |
-| `tests/HsWinFiller.Tests` | xUnit-Tests für den Kern |
-| `tools/` | Beispiel-Script, Erzeugung von Anleitung, Screenshot und Icon |
+| `src/HsWinFiller.Core` | Script parser and interpreter, data table, Excel import, recording, translated texts; no user interface and no Win32 access |
+| `src/HsWinFiller.Windows` | Keyboard, mouse, windows, keyboard hook and settings via Win32 |
+| `src/HsWinFiller.App` | WPF user interface (WPF-UI, AvalonEdit, CommunityToolkit.Mvvm) |
+| `tests/HsWinFiller.Tests` | xUnit tests for the core |
+| `tools/` | Example scripts, generation of the manuals, screenshots and icon |
 
-## Lizenz
+## Licence
 
 [MIT](LICENSE) © 2000–2026 HubeSoft

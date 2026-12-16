@@ -1,3 +1,4 @@
+using static HsWinFiller.Core.Texte;
 using static HsWinFiller.Core.VbText;
 
 namespace HsWinFiller.Core;
@@ -62,7 +63,7 @@ public sealed class ScriptInterpreter(
         StopReason = null;
         if (IsFinished && !HasNoData)
         {
-            notifier.Message("Letzte Zeile der Tabelle wurde abgearbeitet!", false);
+            notifier.Message(T("Msg_LetzteZeile"), false);
             return RunOutcome.Completed;
         }
         if (!await StartDelayAsync(ct)) return RunOutcome.Stopped;
@@ -82,7 +83,7 @@ public sealed class ScriptInterpreter(
             try { await delay.DelayAsync(TimeSpan.FromMilliseconds(100), ct); }
             catch (OperationCanceledException) { return RunOutcome.Stopped; }
         }
-        notifier.Message("Letzte Zeile der Tabelle wurde abgearbeitet!", false);
+        notifier.Message(T("Msg_LetzteZeile"), false);
         return RunOutcome.Completed;
     }
 
@@ -187,7 +188,7 @@ public sealed class ScriptInterpreter(
                     var title = windows.FindWindow(arg, exact: false);
                     if (title == null)
                     {
-                        StopReason = $"Fenster nicht gefunden ({arg})";
+                        StopReason = F("Err_Fenster", arg);
                         if (Settings.ReportWindowNotFound) notifier.Message(StopReason, true);
                         return RunOutcome.Stopped;
                     }
@@ -211,7 +212,7 @@ public sealed class ScriptInterpreter(
                 case 'N':
                     if (Row > ValInt(arg))
                     {
-                        StopReason = $"Zeilennummer erreicht ({Row})";
+                        StopReason = F("Msg_Zeilennummer", Row);
                         notifier.Message(StopReason, false);
                         return RunOutcome.Stopped;
                     }
@@ -221,7 +222,7 @@ public sealed class ScriptInterpreter(
                     int target = program.FindLabel(arg);
                     if (target < 0)
                     {
-                        StopReason = $"Sprungmarke :{arg} nicht gefunden!";
+                        StopReason = F("Err_Sprungmarke", arg);
                         notifier.Message(StopReason, true);
                         return RunOutcome.Stopped;
                     }
@@ -229,7 +230,7 @@ public sealed class ScriptInterpreter(
                     break;
                 }
                 case 'H': case 'h':
-                    notifier.Message("Haltepunkt gesetzt", false);
+                    notifier.Message(T("Msg_Haltepunkt"), false);
                     return RunOutcome.Halted;
 
                 // Kommentar, Marke, 'E' (im Original ohne Wirkung) und Unbekanntes: nichts tun
@@ -315,7 +316,7 @@ public sealed class ScriptInterpreter(
             if (attempt > 3 * retries)
             {
                 // Script stoppt immer; ein Meldefenster nur mit "Fehler melden" (für F und f)
-                StopReason = $"Fenster nicht gefunden ({title})";
+                StopReason = F("Err_Fenster", title);
                 if (Settings.ReportWindowNotFound) notifier.Message(StopReason, true);
                 return false;
             }

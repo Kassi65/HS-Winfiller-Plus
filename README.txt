@@ -1,56 +1,69 @@
-HS-Winfiller+  –  Tastatur-Makro-Abspieler
-Version 4.0                                   © HubeSoft 2000-2026
+HS-Winfiller+  –  Keyboard macro player
+Version 4.1                                   © HubeSoft 2000-2026
 ====================================================================
+Deutsch: README.de.txt   Español: README.es.txt   Français: README.fr.txt
 
-WAS IST DAS?
-HS-Winfiller+ trägt Daten aus einer Tab-getrennten Tabelle (oder einer
-Excel-Datei) automatisch in die Eingabemasken anderer Windows-Programme
-ein. Gesteuert wird das über ein Befehlsscript (*.fil), das für jede
-Tabellenzeile einmal abgearbeitet wird.
-Nachfolger von HS_WinFiller 1.x – vorhandene .fil-Scripts und
-Datendateien laufen unverändert weiter.
+WHAT IS IT?
+HS-Winfiller+ automatically enters data from a tab-separated table (or
+an Excel file) into the input forms of other Windows programs. It is
+controlled by a command script (*.fil) that is processed once for every
+table row.
+Successor of HS_WinFiller 1.x – existing .fil scripts and data files
+keep working unchanged.
 
-DATEIEN
-  HS-Winfiller+.exe              das Programm (portabel, eine Datei)
-  HS-Winfiller+_Anleitung.pdf    ausführliche Anleitung mit allen Befehlen
-  README.txt                     diese Datei
+FILES
+  HS-Winfiller+.exe              the program (portable, a single file)
+  HS-Winfiller+_Manual.pdf       detailed manual with all commands
+  HS-Winfiller+_Anleitung.pdf    the same manual in German
+  HS-Winfiller+_Guia.pdf         ... in Spanish
+  HS-Winfiller+_Guide.pdf        ... in French
+  README.txt                     this file
+  README.de.txt, README.es.txt, README.fr.txt   German, Spanish, French
 
-VORAUSSETZUNGEN
-  Windows 10 oder 11, 64 Bit. Keine Installation, kein .NET, keine
-  VB-Runtime nötig. EXE in einen beliebigen Ordner kopieren und starten.
+REQUIREMENTS
+  Windows 10 or 11, 64-bit. No installation, no .NET and no VB runtime
+  needed. Copy the EXE into any folder and start it.
 
-KURZANLEITUNG
-  1. "Tabelle öffnen" (Tab-getrennte .txt/.dat) oder "Excel-Import".
-  2. "Script öffnen" (.fil) oder Script im Editor schreiben.
-  3. Startzeile in der Tabelle anklicken.
-  4. "Zeilenweise" (eine Zeile) oder "als Schleife" (alle Zeilen) klicken.
-     Ohne Fensterbefehl (W/F/f) im Script eine "Wartezeit bei Start"
-     einstellen und in dieser Zeit ins Zielprogramm wechseln.
+QUICK GUIDE
+  1. "Open table" (tab-separated .txt/.dat) or "Excel import".
+  2. "Open script" (.fil) or write a script in the editor.
+  3. Click the first row in the table.
+  4. Click "Single row" (one row) or "As loop" (all rows).
+     If the script has no window command (W/F/f), set a "Delay at
+     start" and switch to the target program during this time.
 
-AUFZEICHNEN
-  "Aufzeichnen" schreibt Tastatureingaben im Zielprogramm als k-Zeilen
-  ins Script (hinter der Cursorzeile). Vorher gilt die "Wartezeit bei
-  Start". Als erste Zeile wird der Fenstertitel als Kommentar notiert,
-  z.B. #F*Unbenannt – Editor. Jede Sondertaste (Tab, Enter, Pfeile, Pos1, Ende, Rück, F-Tasten
-  ...) und jede Strg-/Alt-Kombination beginnt eine neue Zeile, z.B.
-  kMüller{TAB}. Mausklicks und Pausen werden nicht aufgenommen.
-  Ende: 3x hintereinander Strg drücken oder STOP.
+RECORDING
+  "Record" writes your typing in the target program into the script as
+  k lines (after the cursor line). "Delay at start" applies first. The
+  first line notes the window title as a comment, e.g.
+  #F*Untitled – Editor. Every special key (Tab, Enter, arrows, Home,
+  End, Backspace, F keys ...) and every Ctrl/Alt combination starts a
+  new line, e.g. kSmith{TAB}. Mouse clicks and pauses are not recorded.
+  To end: press Ctrl 3 times in a row, or STOP.
 
-NOT-AUS
-  Taste PAUSE  oder  Strg+Alt+X   (wirkt auch, wenn ein anderes Programm
-  im Vordergrund ist), außerdem Schaltfläche STOP bzw. Alt+S.
+EMERGENCY STOP
+  PAUSE key  or  Ctrl+Alt+X   (also works while another program is in
+  front), plus the STOP button or Alt+S.
 
-TASTENKÜRZEL
-  Alt+Z  Zeilenweise      Alt+L  als Schleife     Alt+M  Mausposition merken
-  Alt+B  Beenden          Strg+O Script öffnen    Strg+S Script speichern
+KEYBOARD SHORTCUTS
+  Alt+Z  Single row       Alt+L  As loop           Alt+M  Remember mouse position
+  Alt+B  Exit             Ctrl+O Open script       Ctrl+S Save script
 
-EINSTELLUNGEN
-  Werden beim Beenden in der Registry gespeichert unter
+LANGUAGE
+  English, German, Spanish, French. On the first start the Windows
+  display language is used (otherwise English). Switch with the globe
+  button at the top right. For a single start:
+  HS-Winfiller+.exe /lang:en  (or de, es, fr)
+  Numbers and dates imported from Excel follow the Windows region
+  setting, not the program language.
+
+SETTINGS
+  Saved on exit in the registry under
   HKEY_CURRENT_USER\Software\HS-Winfiller+
 
-HINWEISE
-  - Läuft das Zielprogramm mit Administratorrechten, HS-Winfiller+
-    ebenfalls "Als Administrator ausführen".
-  - Zeigt der Explorer noch das alte Programmsymbol, die EXE umbenennen
-    oder verschieben (Windows speichert Symbole zwischen).
-  - Alle Scriptbefehle: Schaltfläche "Hilfe" im Programm oder Anleitung.
+NOTES
+  - If the target program runs with administrator rights, start
+    HS-Winfiller+ with "Run as administrator" as well.
+  - If Explorer still shows the old program icon, rename or move the
+    EXE (Windows caches icons).
+  - All script commands: "Help" button in the program, or the manual.

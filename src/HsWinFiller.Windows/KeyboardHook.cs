@@ -31,7 +31,7 @@ public sealed class KeyboardHook : IDisposable
         _context = SynchronizationContext.Current;
         _hook = SetWindowsHookExW(WH_KEYBOARD_LL, _proc, GetModuleHandleW(null), 0);
         if (_hook == 0)
-            throw new InvalidOperationException($"Tastatur-Hook konnte nicht eingerichtet werden (Win32-Fehler {Marshal.GetLastWin32Error()}).");
+            throw new InvalidOperationException(Texte.F("Err_Hook", Marshal.GetLastWin32Error()));
     }
 
     public void Dispose()

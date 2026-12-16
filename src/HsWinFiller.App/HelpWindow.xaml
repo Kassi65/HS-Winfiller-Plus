@@ -2,7 +2,8 @@
                  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                  xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
-                 Title="Scriptbefehle" Width="880" Height="760"
+                 xmlns:local="clr-namespace:HsWinFiller.App"
+                 Title="{local:T Hilfe_Titel}" Width="880" Height="760"
                  Icon="pack://application:,,,/app.ico"
                  WindowStartupLocation="CenterOwner"
                  WindowBackdropType="Mica"
@@ -12,7 +13,7 @@
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
-        <ui:TitleBar Title="Scriptbefehle">
+        <ui:TitleBar Title="{local:T Hilfe_Titel}">
             <ui:TitleBar.Icon>
                 <ui:ImageIcon Source="pack://application:,,,/app.ico" />
             </ui:TitleBar.Icon>

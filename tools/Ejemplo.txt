@@ -1,0 +1,5 @@
+A-1001	Tornillo M6x20	500	uds	0,12	Almacén 1
+A-1002	Tuerca M6	800	uds	0,05	Almacén 1
+A-1003	Arandela 6,4	1000	uds	0,03	Almacén 2
+A-1004	Brida de nailon 200 mm	250	uds	0,08	
+A-1005	Grasa lubricante	12	kg	9,80	Almacén 3

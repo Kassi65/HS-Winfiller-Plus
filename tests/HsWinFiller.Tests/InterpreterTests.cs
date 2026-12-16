@@ -1,9 +1,12 @@
+using HubeSoft.Design;
 using HsWinFiller.Core;
 
 namespace HsWinFiller.Tests;
 
 public class InterpreterTests
 {
+    public InterpreterTests() => Sprache.Setzen("de");   // die Prüfungen erwarten deutsche Meldungen
+
     private sealed class Fakes : IKeyboard, IMouse, IWindowService, IProcessLauncher, IUserNotifier, IDelay
     {
         public List<string> Log { get; } = [];

@@ -6,14 +6,14 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using HsWinFiller.Core;
 using HsWinFiller.Windows;
+using HubeSoft.Design;
+using static HsWinFiller.Core.Texte;
 
 namespace HsWinFiller.App;
 
 public sealed partial class MainViewModel : ObservableObject, IUserNotifier
 {
     private const string AppName = "HS-Winfiller+";
-    private const string ScriptFilter = "Befehlsdatei (*.fil)|*.fil|Alle Dateien (*.*)|*.*";
-    private const string DataFilter = "Tab-getrennt (*.txt;*.dat)|*.txt;*.dat|Alle Dateien (*.*)|*.*";
     private const int MaxLogEntries = 2000;
 
     private readonly IDialogs _dialogs;
@@ -34,6 +34,10 @@ public sealed partial class MainViewModel : ObservableObject, IUserNotifier
         _themeIndex = Array.IndexOf(ThemeNames, s.Theme) is var i and >= 0 ? i : 0;
         _lastScript = s.LastScript;
         _lastData = s.LastData;
+        _language = s.Language;
+        _languageIndex = Math.Max(Array.IndexOf(LanguageCodes, Sprache.Wahl), 0);
+        ThemeChoices = [new(() => T("Design_System")), new(() => T("Design_Hell")), new(() => T("Design_Dunkel"))];
+        LanguageChoices = [new(() => T("Sprache_System")), .. Sprache.Alle.Select(p => new Choice(() => p.Value.Replace("&", "")))];
 
         _interpreter = new ScriptInterpreter(
             _sheet, new ScriptProgram(""), new Win32Keyboard(), new Win32Mouse(), new Win32WindowService(),
@@ -42,14 +46,44 @@ public sealed partial class MainViewModel : ObservableObject, IUserNotifier
         _interpreter.PositionChanged += (r, c) => { Row = r; Col = c; };
         _interpreter.StartDelayBegins += seconds =>
         {
-            CurrentCommand = $"Wartezeit bei Start: {seconds.ToString(System.Globalization.CultureInfo.InvariantCulture)} s ...";
+            SetStatus(() => F("Log_WarteStart", seconds));
             AddLog(CurrentCommand);
         };
         RebuildTable();
     }
 
     public static string[] ThemeNames { get; } = ["System", "Light", "Dark"];
-    public static string[] ThemeLabels { get; } = ["System", "Hell", "Dunkel"];
+    private static readonly string[] LanguageCodes = [Sprache.System, .. Sprache.Alle.Select(p => p.Key)];
+
+    public IReadOnlyList<Choice> ThemeChoices { get; }
+    public IReadOnlyList<Choice> LanguageChoices { get; }
+    private string _language;              // gespeicherte Wahl; /lang ändert sie nicht
+    private Func<string>? _status;         // Statustext als Funktion, damit er der Sprache folgt
+    /// <summary>Nach einem Sprachwechsel (die Ansicht baut die Tasten-Palette neu auf).</summary>
+    public event Action? LanguageChanged;
+
+    [ObservableProperty] private int _languageIndex;
+
+    public string FooterText => VersionText + "   |   " + T("Fuss_NotAus");
+
+    partial void OnLanguageIndexChanged(int value)
+    {
+        if (value < 0 || value >= LanguageCodes.Length) return;
+        _language = LanguageCodes[value];
+        Sprache.Setzen(_language);
+        Loc.Instance.Refresh();
+        foreach (var c in ThemeChoices.Concat(LanguageChoices)) c.Refresh();
+        OnPropertyChanged(nameof(PositionText));
+        OnPropertyChanged(nameof(FooterText));
+        if (_status != null) CurrentCommand = _status();
+        LanguageChanged?.Invoke();
+    }
+
+    private void SetStatus(Func<string> status)
+    {
+        CurrentCommand = status();
+        _status = status;
+    }
 
     public static string VersionText { get; } =
         $"{AppName}  v{Assembly.GetExecutingAssembly().GetName().Version}  ©  HubeSoft";
@@ -98,8 +132,8 @@ public sealed partial class MainViewModel : ObservableObject, IUserNotifier
         ScriptPath == "" ? AppName : $"{AppName} - {Path.GetFileName(ScriptPath)}{(ScriptDirty ? " *" : "")}";
 
     public string PositionText => _sheet.RowCount <= 1
-        ? "Zeile: - / Spalte: -   (keine Datentabelle geladen)"
-        : $"Zeile: {Row} / Spalte: {Col}   (Tabelle: {_sheet.RowCount - 1} Zeilen)";
+        ? T("Pos_Keine")
+        : F("Pos", Row, Col, _sheet.RowCount - 1);
 
     partial void OnScriptPathChanged(string value) => OnPropertyChanged(nameof(WindowTitle));
     partial void OnScriptDirtyChanged(bool value) => OnPropertyChanged(nameof(WindowTitle));
@@ -128,13 +162,13 @@ public sealed partial class MainViewModel : ObservableObject, IUserNotifier
     {
         if (ScriptDirty)
         {
-            var a = _dialogs.AskYesNoCancel("Sie haben Änderungen am Befehlsscript vorgenommen!\nWollen Sie diese Änderungen speichern?", "Änderungen speichern?");
+            var a = _dialogs.AskYesNoCancel(T("Frage_ScriptAendern"), T("Titel_Aenderungen"));
             if (a == AskResult.Cancel) return false;
             if (a == AskResult.Yes && !SaveScriptCore(false)) return false;
         }
         if (DataDirty)
         {
-            var a = _dialogs.AskYesNoCancel("Sie haben Änderungen an der Datentabelle vorgenommen!\nWollen Sie diese Änderungen speichern?", "Änderungen speichern?");
+            var a = _dialogs.AskYesNoCancel(T("Frage_DatenAendern"), T("Titel_Aenderungen"));
             if (a == AskResult.Cancel) return false;
             if (a == AskResult.Yes && !SaveDataCore(false)) return false;
         }
@@ -153,6 +187,7 @@ public sealed partial class MainViewModel : ObservableObject, IUserNotifier
         ReportWindowNotFound = ReportWindowNotFound,
         AlwaysOnTop = AlwaysOnTop,
         Theme = ThemeName,
+        Language = _language,
     };
 
     // ---- Script ---------------------------------------------------------------------------
@@ -160,10 +195,10 @@ public sealed partial class MainViewModel : ObservableObject, IUserNotifier
     [RelayCommand]
     private void OpenScript()
     {
-        var path = _dialogs.OpenFile("Befehlsdatei laden...", ScriptFilter);
+        var path = _dialogs.OpenFile(T("Dlg_ScriptLaden"), T("Filter_Script"));
         if (path == null) return;
         var include = LoadScript(path);
-        if (include != null && File.Exists(include) && (!DataDirty || _dialogs.AskYesNo("Datentabelle ersetzen und Änderungen verwerfen?", AppName)))
+        if (include != null && File.Exists(include) && (!DataDirty || _dialogs.AskYesNo(T("Frage_TabelleErsetzen"), AppName)))
             LoadData(include);
     }
 
@@ -185,7 +220,7 @@ public sealed partial class MainViewModel : ObservableObject, IUserNotifier
         catch (Exception ex)
         {
             _loadingScript = false;
-            _dialogs.Error(ex.Message, "Fehler beim Laden");
+            _dialogs.Error(ex.Message, T("Fehler_Laden"));
             return null;
         }
     }
@@ -198,7 +233,7 @@ public sealed partial class MainViewModel : ObservableObject, IUserNotifier
         var path = ScriptPath;
         if (askName || path == "")
         {
-            path = _dialogs.SaveFile("Befehlsdatei speichern...", ScriptFilter, ScriptPath == "" ? null : ScriptPath, "fil") ?? "";
+            path = _dialogs.SaveFile(T("Dlg_ScriptSpeichern"), T("Filter_Script"), ScriptPath == "" ? null : ScriptPath, "fil") ?? "";
             if (path == "") return false;
         }
         try
@@ -211,7 +246,7 @@ public sealed partial class MainViewModel : ObservableObject, IUserNotifier
         }
         catch (Exception ex)
         {
-            _dialogs.Error(ex.Message, "Fehler beim Speichern");
+            _dialogs.Error(ex.Message, T("Fehler_Speichern"));
             return false;
         }
     }
@@ -221,7 +256,7 @@ public sealed partial class MainViewModel : ObservableObject, IUserNotifier
     [RelayCommand]
     private void OpenData()
     {
-        var path = _dialogs.OpenFile("Datendatei laden...", DataFilter);
+        var path = _dialogs.OpenFile(T("Dlg_DatenLaden"), T("Filter_Daten"));
         if (path != null) LoadData(path);
     }
 
@@ -236,25 +271,25 @@ public sealed partial class MainViewModel : ObservableObject, IUserNotifier
         }
         catch (Exception ex)
         {
-            _dialogs.Error(ex.Message, "Fehler beim Laden");
+            _dialogs.Error(ex.Message, T("Fehler_Laden"));
         }
     }
 
     [RelayCommand]
     private void ImportExcel()
     {
-        var path = _dialogs.OpenFile("Excel-Tabelle laden...", "Excel (*.xlsx;*.xls)|*.xlsx;*.xls");
+        var path = _dialogs.OpenFile(T("Dlg_ExcelLaden"), "Excel (*.xlsx;*.xls)|*.xlsx;*.xls");
         if (path == null) return;
         try
         {
             SetSheet(ExcelImporter.Load(path));
             DataPath = Path.ChangeExtension(path, ".txt");
             DataDirty = true;
-            if (_dialogs.AskYesNo($"Tabelle importiert.\nAls Textdatei speichern?\n{DataPath}", AppName)) SaveDataCore(false);
+            if (_dialogs.AskYesNo(F("Frage_ImportSpeichern", DataPath), AppName)) SaveDataCore(false);
         }
         catch (Exception ex)
         {
-            _dialogs.Error(ex.Message, "Fehler beim Excel-Import");
+            _dialogs.Error(ex.Message, T("Fehler_Excel"));
         }
     }
 
@@ -266,7 +301,7 @@ public sealed partial class MainViewModel : ObservableObject, IUserNotifier
         var path = DataPath;
         if (askName || path == "")
         {
-            path = _dialogs.SaveFile("Datendatei speichern...", DataFilter, DataPath == "" ? null : DataPath, "txt") ?? "";
+            path = _dialogs.SaveFile(T("Dlg_DatenSpeichern"), T("Filter_Daten"), DataPath == "" ? null : DataPath, "txt") ?? "";
             if (path == "") return false;
         }
         try
@@ -279,7 +314,7 @@ public sealed partial class MainViewModel : ObservableObject, IUserNotifier
         }
         catch (Exception ex)
         {
-            _dialogs.Error(ex.Message, "Fehler beim Speichern");
+            _dialogs.Error(ex.Message, T("Fehler_Speichern"));
             return false;
         }
     }
@@ -371,7 +406,7 @@ public sealed partial class MainViewModel : ObservableObject, IUserNotifier
 
         _cts = new CancellationTokenSource();
         IsRunning = true;
-        AddLog(all ? $"=== Schleife ab Zeile {Row} ===" : $"=== Zeile {Row} ===");
+        AddLog(F(all ? "Log_Schleife" : "Log_Zeile", Row));
         RunOutcome outcome;
         string? error = null;
         try
@@ -394,13 +429,13 @@ public sealed partial class MainViewModel : ObservableObject, IUserNotifier
         Col = _interpreter.Col;
         var last = CurrentCommand;
         var reason = error ?? _interpreter.StopReason;
-        CurrentCommand = outcome switch
+        SetStatus(outcome switch
         {
-            RunOutcome.Halted => "Haltepunkt - letzter Befehl war: " + last,
-            RunOutcome.Stopped when reason != null => $"Abgebrochen: {reason} - letzter Befehl war: {last}",
-            RunOutcome.Stopped => "Abgebrochen - letzter Befehl war: " + last,
-            _ => "Fertig - letzter Befehl war: " + last,
-        };
+            RunOutcome.Halted => () => F("Status_Haltepunkt", last),
+            RunOutcome.Stopped when reason != null => () => F("Status_AbbruchGrund", reason, last),
+            RunOutcome.Stopped => () => F("Status_Abbruch", last),
+            _ => () => F("Status_Fertig", last),
+        });
         AddLog(CurrentCommand);
 
         // Meldungen erst jetzt anzeigen: während des Laufs wäre das Fenster hinter dem Zielprogramm
@@ -421,6 +456,7 @@ public sealed partial class MainViewModel : ObservableObject, IUserNotifier
     private void OnCommandStarting(int index, string line)
     {
         ExecutingLine = index + 1;
+        _status = null;
         CurrentCommand = line;
         if (line != "" && !line.StartsWith('\'') && !line.StartsWith('#')) AddLog(line);
     }
@@ -446,7 +482,7 @@ public sealed partial class MainViewModel : ObservableObject, IUserNotifier
         if (!IsIdle) return;
         _cts = new CancellationTokenSource();
         IsRecording = true;
-        AddLog("=== Aufzeichnung ===");
+        AddLog(T("Log_Aufzeichnung"));
         int lines = 0;
         KeyboardHook? hook = null;
         KeyRecorder? recorder = null;
@@ -454,7 +490,7 @@ public sealed partial class MainViewModel : ObservableObject, IUserNotifier
         {
             if (StartDelaySeconds > 0)
             {
-                RecordingStatus = $"Aufzeichnung startet in {StartDelaySeconds.ToString(System.Globalization.CultureInfo.CurrentCulture)} s … bitte zum Zielprogramm wechseln";
+                RecordingStatus = F("Rec_StartetIn", StartDelaySeconds);
                 await Task.Delay(TimeSpan.FromSeconds(StartDelaySeconds), _cts.Token);
             }
 
@@ -490,7 +526,7 @@ public sealed partial class MainViewModel : ObservableObject, IUserNotifier
                 if (!titleWritten) WriteWindowTitle();
                 recorder.KeyDown(vk, mods, text);
             };
-            RecordingStatus = "Aufzeichnung läuft  –  Ende: 3× Strg (oder STOP)";
+            RecordingStatus = T("Rec_Laeuft");
             using (_cts.Token.Register(() => finished.TrySetResult()))
                 await finished.Task;
 
@@ -508,7 +544,7 @@ public sealed partial class MainViewModel : ObservableObject, IUserNotifier
         }
         catch (Exception ex)
         {
-            _dialogs.Error(ex.Message, "Fehler bei der Aufzeichnung");
+            _dialogs.Error(ex.Message, T("Fehler_Aufzeichnung"));
         }
         finally
         {
@@ -519,7 +555,7 @@ public sealed partial class MainViewModel : ObservableObject, IUserNotifier
             IsRecording = false;
             RecordingEnded?.Invoke();
         }
-        AddLog($"Aufzeichnung beendet ({lines} Zeilen)");
+        AddLog(F("Log_AufzeichnungEnde", lines));
     }
 
     // ---- Protokoll ------------------------------------------------------------------------
@@ -535,7 +571,7 @@ public sealed partial class MainViewModel : ObservableObject, IUserNotifier
     [RelayCommand]
     private void SaveLog()
     {
-        var path = _dialogs.SaveFile("Protokoll speichern...", "Textdatei (*.txt)|*.txt", "HS-Winfiller-Protokoll.txt", "txt");
+        var path = _dialogs.SaveFile(T("Dlg_ProtokollSpeichern"), T("Filter_Text"), T("Datei_Protokoll"), "txt");
         if (path != null) File.WriteAllLines(path, Log);
     }
 
@@ -546,7 +582,7 @@ public sealed partial class MainViewModel : ObservableObject, IUserNotifier
     private void CaptureMouse()
     {
         MousePosText = FormatMouse();
-        AddLog("Mausposition: " + MousePosText);
+        AddLog(F("Log_Maus", MousePosText));
     }
 
     /// <summary>Wird zyklisch aufgerufen, um die Mausposition live anzuzeigen.</summary>

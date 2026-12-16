@@ -16,6 +16,8 @@ public sealed class AppSettings
     public bool AlwaysOnTop { get; set; }
     /// <summary>"System", "Light" oder "Dark".</summary>
     public string Theme { get; set; } = "System";
+    /// <summary>"system" (wie Windows), "de", "en", "es" oder "fr".</summary>
+    public string Language { get; set; } = "system";
 }
 
 public static class RegistrySettings
@@ -41,6 +43,7 @@ public static class RegistrySettings
         s.ReportWindowNotFound = Dbl(key, "ReportWindowNotFound", 0) != 0;
         s.AlwaysOnTop = Dbl(key, "AlwaysOnTop", 0) != 0;
         s.Theme = Str(key, "Theme", s.Theme);
+        s.Language = Str(key, "Language", s.Language);
         return s;
     }
 
@@ -56,6 +59,7 @@ public static class RegistrySettings
         key.SetValue("ReportWindowNotFound", s.ReportWindowNotFound ? 1 : 0, RegistryValueKind.DWord);
         key.SetValue("AlwaysOnTop", s.AlwaysOnTop ? 1 : 0, RegistryValueKind.DWord);
         key.SetValue("Theme", s.Theme);
+        key.SetValue("Language", s.Language);
     }
 
     /// <summary>Liest einmalig die Dateipfade, die das VB6-Programm per SaveSetting abgelegt hat.</summary>

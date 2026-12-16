@@ -15,10 +15,11 @@ Das Repo befindet sich in der Umstellung von VB6 auf C# / .NET 10 / WPF (Fluent-
 - Einzelner Test: `dotnet test --filter "FullyQualifiedName~InterpreterTests.YSkipsOnlyNextLine"`
 - App aus dem Quellcode starten: `dotnet run --project src/HsWinFiller.App -- tools/Beispiel.fil` (erstes Argument = Script; beim Beenden werden die Einstellungen in die Registry geschrieben)
 - Portable Einzeldatei-EXE: `dotnet publish src/HsWinFiller.App -c Release -r win-x64 -o publish`
-- Nach dem Publish von Hand (kein Build-Target dafür): `publish/HS-WinfillerPlus.exe` in `HS-Winfiller+.exe` umbenennen, `README.txt` (Anleitung für Endanwender) und die PDF-Anleitung nach `publish/` kopieren
-- Anleitung: `python tools/make-manual.py <version>` → `docs/HS-Winfiller+_Anleitung.pdf` (reportlab, Schriften Segoe UI; Screenshot in `docs/img/`)
-- Screenshot (nach Publish und Umbenennen): `pwsh tools/make-screenshot.ps1` startet `publish/HS-Winfiller+.exe` mit `tools/Beispiel.fil`, nimmt nur dieses Fenster per PrintWindow auf (Startgröße 1180×900 aus `MainWindow.xaml`; nie den Bildschirm abfotografieren, andere Fenster könnten davor liegen) und beendet die App hart, damit die Registry-Einstellungen unberührt bleiben. Bei geändertem Layout die nummerierten Markierungen in `make-manual.py` anpassen.
-- Bei geänderten Befehlen oder geänderter Oberfläche `README.txt` und die Anleitung nachziehen
+- Nach dem Publish von Hand (kein Build-Target dafür): `publish/HS-WinfillerPlus.exe` in `HS-Winfiller+.exe` umbenennen, die vier Endanwender-Texte (`README.txt` englisch, `README.de.txt`, `README.es.txt`, `README.fr.txt`) und die vier PDF-Anleitungen nach `publish/` kopieren; die Sprach-Unterordner (`de`, `es`, `fr`) entstehen bei der Einzeldatei nicht, die Texte stecken in der EXE
+- Anleitungen: `python tools/make-manual.py <version> [de en es fr]` → `docs/HS-Winfiller+_Anleitung.pdf` (de), `_Manual.pdf` (en), `_Guia.pdf` (es), `_Guide.pdf` (fr). Gliederung in `make-manual.py`, Texte je Sprache in `tools/manual/<sprache>.py`, Bausteine in `tools/manual/layout.py` (reportlab, Schriften Segoe UI)
+- Screenshots (nach Publish und Umbenennen): `pwsh tools/make-screenshot.ps1 -Sprache de|en|es|fr` startet `publish/HS-Winfiller+.exe` mit `/lang:` und dem Beispiel-Script der Sprache (`Beispiel`/`Example`/`Ejemplo`/`Exemple.fil`), schreibt `docs/img/hauptfenster_<sprache>.png`, nimmt nur dieses Fenster per PrintWindow auf (Startgröße 1180×900 aus `MainWindow.xaml`; nie den Bildschirm abfotografieren, andere Fenster könnten davor liegen) und beendet die App hart, damit die Registry-Einstellungen unberührt bleiben. Bei geändertem Layout die nummerierten Markierungen (`MARKEN`) in `make-manual.py` anpassen und in allen vier PDFs prüfen.
+- Bei geänderten Befehlen oder geänderter Oberfläche die `README*.txt`, die `README*.md` und die Anleitungen in allen vier Sprachen nachziehen
+- Sprachprüfung: `pwsh tools/Pruefe-Sprachen.ps1` (alle Schlüssel in allen Sprachen, gleiche Platzhalter, nichts Unbenutztes)
 - Kein Linter konfiguriert
 
 ## Zwei Repositories
@@ -42,7 +43,7 @@ Das Repo befindet sich in der Umstellung von VB6 auf C# / .NET 10 / WPF (Fluent-
 - `tests/HsWinFiller.Tests` – xUnit-Tests (Fakes in `InterpreterTests.cs`)
 - `src/HsWinFiller.Windows` – Win32-Implementierungen: `Win32Keyboard` (SendInput; die SendKeys-Syntax parst `Core/SendKeysParser`), `Win32Mouse` (rechnet die alten, DPI-unbewussten Scriptkoordinaten mit dem System-DPI-Faktor um), `Win32WindowService` (trifft nie die eigenen Fenster), `ProcessLauncher`, `KeyboardHook` (globaler WH_KEYBOARD_LL-Hook für die Aufzeichnung; ignoriert injizierte Eingaben und die eigenen Fenster, ToUnicodeEx mit No-State-Change-Flag, setzt Tottasten zusammen), `RegistrySettings` (HKCU\Software\HS-Winfiller+; einmalige Übernahme der letzten Dateipfade aus dem VB6-Schlüssel)
 - `src/HsWinFiller.App` – WPF + WPF-UI (Fluent/Mica, hell/dunkel) + AvalonEdit; `MainViewModel` enthält die gesamte Oberflächenlogik (CommunityToolkit.Mvvm), Dialoge laufen über `IDialogs`. Die Assembly heißt `HS-WinfillerPlus` (ein `+` im Assembly-Namen macht die WPF-Pack-URIs kaputt); der überall angezeigte Produktname ist „HS-Winfiller+“. Globaler Not-Aus: Pause oder Strg+Alt+X.
-- Die Versionierung ist automatisch: `Directory.Build.props` setzt bei jedem Build `4.0.<(Jahr-2026)*366 + Tag im Jahr>.<Minute des Tages>` (Major/Minor dort ändern).
+- Die Versionierung ist automatisch: `Directory.Build.props` setzt bei jedem Build `4.1.<(Jahr-2026)*366 + Tag im Jahr>.<Minute des Tages>` (Major/Minor dort ändern).
 
 ## Ablauf eines Laufs
 
@@ -51,9 +52,20 @@ Das Repo befindet sich in der Umstellung von VB6 auf C# / .NET 10 / WPF (Fluent-
 - Der Interpreter meldet sich über Events (`CommandStarting`, `PositionChanged`, `StartDelayBegins`); `MainViewModel` ist zugleich `IUserNotifier`.
 - Unbekannte Befehlszeichen werden stillschweigend ignoriert.
 
+## Sprachen (de, en, es, fr)
+
+- Alle sichtbaren Texte stehen in `src/HsWinFiller.Core/Texte.resx` (neutral = Englisch) und `.de/.es/.fr.resx`; Zugriff im Code über `Texte.T`/`Texte.F`, in XAML über `{local:T Schlüssel}`. Keine festen Texte im Code.
+- `Core/Sprache.cs` ist eine Kopie aus der HubeSoft-Designvorlage (hier mit `#nullable disable`): Startparameter `/lang:`, gespeicherte Wahl (Registry-Wert `Language`, `system` = Windows-Sprache), sonst Englisch. `/lang:` ändert die gespeicherte Wahl nicht.
+- Umschalten wirkt sofort: `App/Loc.cs` meldet den Indexer als geändert, alle `{local:T}`-Bindungen aktualisieren sich. Texte, die im Code gesetzt werden (Statuszeile, Auswahllisten, Tasten-Palette), werden als Funktion gespeichert oder bei `LanguageChanged` neu aufgebaut.
+- `**fett**` in einem Text wertet nur die angehängte Eigenschaft `local:Rich.Text` aus.
+- `App/HelpText.cs` enthält die Befehlsübersicht viermal; Änderungen in allen Fassungen nachziehen.
+- Importierte Excel-Werte folgen der Windows-Region (`ExcelImporter.Culture`, beim Start gesetzt), nicht der Programmsprache, weil sie in andere Programme getippt werden.
+- Scriptbefehle und Dateiformate sind in allen Sprachen gleich.
+- Tests mit festem Meldungstext setzen die Sprache selbst (`Sprache.Setzen("de")`); deshalb laufen die Tests nicht parallel (`SprachTests.cs`).
+
 ## Änderungen, die mehrere Stellen betreffen
 
-- Neuer oder geänderter Scriptbefehl: `ScriptInterpreter` (Verhalten), `App/HelpText.cs` (Hilfefenster in der App), `App/ScriptColorizer.cs` (Befehlsbuchstabe → Farbgruppe), `tools/make-manual.py` (PDF-Anleitung) und Tests in `InterpreterTests.cs`
+- Neuer oder geänderter Scriptbefehl: `ScriptInterpreter` (Verhalten), `App/HelpText.cs` (Hilfefenster in der App), `App/ScriptColorizer.cs` (Befehlsbuchstabe → Farbgruppe), `tools/manual/<sprache>.py` (PDF-Anleitungen) und Tests in `InterpreterTests.cs`
 - Neue Einstellung: `ScriptSettings` (falls der Interpreter sie braucht), `AppSettings`/`RegistrySettings`, `MainViewModel` (Konstruktor, `CurrentSettings`, `RunAsync`) und `MainWindow.xaml`
 
 ## Beabsichtigte Abweichungen vom VB6-Original

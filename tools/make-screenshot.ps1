@@ -1,12 +1,13 @@
-# Erzeugt den Screenshot des Hauptfensters für die Anleitung (docs/img/hauptfenster.png).
+# Erzeugt den Screenshot des Hauptfensters für die Anleitung (docs/img/hauptfenster_<Sprache>.png).
 # Startet die EXE mit dem Beispiel-Script, nimmt das Fenster vom Bildschirm auf und beendet sie wieder.
-# Aufruf aus dem Repo-Stamm (nach dotnet publish):  pwsh tools/make-screenshot.ps1
+# Aufruf aus dem Repo-Stamm (nach dotnet publish):  pwsh tools/make-screenshot.ps1 -Sprache de|en|es|fr
 # Hinweis: Bei geänderter Oberfläche die Markierungen (Nummern) in tools/make-manual.py anpassen.
 
 param(
     [string]$Exe = (Join-Path $PSScriptRoot '..\publish\HS-Winfiller+.exe'),
-    [string]$Script = (Join-Path $PSScriptRoot 'Beispiel.fil'),
-    [string]$Out = (Join-Path $PSScriptRoot '..\docs\img\hauptfenster.png')
+    [ValidateSet('de', 'en', 'es', 'fr')][string]$Sprache = 'de',
+    [string]$Script = (Join-Path $PSScriptRoot (@{ de = 'Beispiel'; en = 'Example'; es = 'Ejemplo'; fr = 'Exemple' }[$Sprache] + '.fil')),
+    [string]$Out = (Join-Path $PSScriptRoot "..\docs\img\hauptfenster_$Sprache.png")
 )
 
 $Exe = (Resolve-Path $Exe).Path
@@ -25,7 +26,7 @@ public static class ShotWin32 {
 }
 "@
 
-$p = Start-Process -FilePath $Exe -ArgumentList "`"$Script`"" -PassThru
+$p = Start-Process -FilePath $Exe -ArgumentList "/lang:$Sprache", "`"$Script`"" -PassThru
 try {
     for ($i = 0; $i -lt 60 -and $p.MainWindowHandle -eq 0; $i++) { Start-Sleep -Milliseconds 500; $p.Refresh() }
     if ($p.MainWindowHandle -eq 0) { throw "Fenster nicht gefunden" }

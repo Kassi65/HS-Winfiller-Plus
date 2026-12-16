@@ -1,0 +1,134 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Btn_ScriptOeffnen" xml:space="preserve"><value>Abrir script</value></data>
+  <data name="Tip_ScriptOeffnen" xml:space="preserve"><value>Cargar un archivo de órdenes (Ctrl+O)</value></data>
+  <data name="Btn_Speichern" xml:space="preserve"><value>Guardar</value></data>
+  <data name="Tip_ScriptSpeichern" xml:space="preserve"><value>Guardar el archivo de órdenes (Ctrl+S)</value></data>
+  <data name="Btn_SpeichernUnter" xml:space="preserve"><value>Guardar como</value></data>
+  <data name="Btn_TabelleOeffnen" xml:space="preserve"><value>Abrir tabla</value></data>
+  <data name="Btn_TabelleSpeichern" xml:space="preserve"><value>Guardar tabla</value></data>
+  <data name="Btn_ExcelImport" xml:space="preserve"><value>Importar Excel</value></data>
+  <data name="Btn_Hilfe" xml:space="preserve"><value>Ayuda</value></data>
+  <data name="Design_System" xml:space="preserve"><value>Sistema</value></data>
+  <data name="Design_Hell" xml:space="preserve"><value>Claro</value></data>
+  <data name="Design_Dunkel" xml:space="preserve"><value>Oscuro</value></data>
+  <data name="Tip_Darstellung" xml:space="preserve"><value>Apariencia</value></data>
+  <data name="Tip_Sprache" xml:space="preserve"><value>Idioma</value></data>
+  <data name="Sprache_System" xml:space="preserve"><value>Como Windows</value></data>
+  <data name="Text_Zweck" xml:space="preserve"><value>Rellena formularios de datos a partir de una tabla ASCII separada por tabuladores.</value></data>
+  <data name="Lbl_Datentabelle" xml:space="preserve"><value>Tabla de datos:</value></data>
+  <data name="Tip_MausM" xml:space="preserve"><value>Guardar la posición del ratón (Alt+M): mueva el ratón al punto deseado y pulse Alt+M</value></data>
+  <data name="Lbl_Aktuell" xml:space="preserve"><value>actual: </value></data>
+  <data name="Tip_MausPos" xml:space="preserve"><value>Posición guardada (Alt+M). Con doble clic se inserta en el script en la posición del cursor (p. ej. después de M o m).</value></data>
+  <data name="Btn_MBefehl" xml:space="preserve"><value>Insertar orden M</value></data>
+  <data name="Lbl_TastenCodes" xml:space="preserve"><value>Códigos de teclas (haga clic para insertar el código en el script en la posición del cursor)</value></data>
+  <data name="Lbl_Praefix" xml:space="preserve"><value>Prefijo (1.er carácter de la línea)</value></data>
+  <data name="Lbl_AlleBefehle" xml:space="preserve"><value>todas las órdenes: ver Ayuda</value></data>
+  <data name="Hinweis_Fenster" xml:space="preserve"><value>**W** = dar el foco a una ventana; ej.: WCalculadora</value></data>
+  <data name="Hinweis_Pause" xml:space="preserve"><value>**P** = pausa en s; ej.: P9</value></data>
+  <data name="Hinweis_Spalte" xml:space="preserve"><value>**S** = contenido de la columna n; ej.: S1</value></data>
+  <data name="Hinweis_Zeile" xml:space="preserve"><value>**Z** = fijar la fila actual; ej.: Z3</value></data>
+  <data name="Hinweis_Warten" xml:space="preserve"><value>**F** = esperar una ventana y activarla; ej.: FCalculadora</value></data>
+  <data name="Hinweis_Maus" xml:space="preserve"><value>**M** = clic del ratón (**m** = doble) en x/y; ej.: M0012/0123</value></data>
+  <data name="Hinweis_Tasten" xml:space="preserve"><value>**K** = pulsaciones simuladas; ej.: KHola mundo</value></data>
+  <data name="Hinweis_TastenWarten" xml:space="preserve"><value>**k** = como K, después «Espera tras k»; ej.: k{TAB}</value></data>
+  <data name="Hinweis_Start" xml:space="preserve"><value>**R** = inicia un programa; ej.: Rcalc.exe</value></data>
+  <data name="Hinweis_Alternativ" xml:space="preserve"><value>**A** = texto alternativo si el campo está vacío; ej.: A02vacío</value></data>
+  <data name="Hinweis_Bedingung" xml:space="preserve"><value>**x/X** = ejecutar solo si la columna n cumple; ej.: X02&gt;0</value></data>
+  <data name="Hinweis_Halt" xml:space="preserve"><value>**H** = punto de parada (ejecutar solo hasta aquí)</value></data>
+  <data name="Lbl_WarteStart" xml:space="preserve"><value>Espera al iniciar:</value></data>
+  <data name="Lbl_WarteK" xml:space="preserve"><value>Espera tras k:</value></data>
+  <data name="Lbl_WarteF" xml:space="preserve"><value>Espera para F:</value></data>
+  <data name="Lbl_Versuche" xml:space="preserve"><value>Intentos para F:</value></data>
+  <data name="Tip_WarteStart" xml:space="preserve"><value>Pausa en segundos antes de la primera orden (una fila / en bucle), p. ej. para cambiar al programa de destino; se cancela con STOP</value></data>
+  <data name="Tip_WarteK" xml:space="preserve"><value>Pausa en segundos después de cada orden k y de cada repetición J</value></data>
+  <data name="Tip_WarteF" xml:space="preserve"><value>Pausa adicional en segundos si la ventana aún no está después de «Intentos para F» (y del doble)</value></data>
+  <data name="Tip_Versuche" xml:space="preserve"><value>Intentos de búsqueda (de 20 ms); se cancela al llegar al triple</value></data>
+  <data name="Chk_FehlerMelden" xml:space="preserve"><value>Avisar de errores (ventana no encontrada)</value></data>
+  <data name="Tip_FehlerMelden" xml:space="preserve"><value>Si W, F o f no encuentran la ventana, el script siempre se detiene. Con la casilla marcada se muestra además un mensaje.</value></data>
+  <data name="Lbl_Script" xml:space="preserve"><value>Script de órdenes:</value></data>
+  <data name="Lbl_Protokoll" xml:space="preserve"><value>Registro:</value></data>
+  <data name="Btn_Loeschen" xml:space="preserve"><value>Borrar</value></data>
+  <data name="Btn_Zeilenweise" xml:space="preserve"><value>Una fila</value></data>
+  <data name="Tip_Zeilenweise" xml:space="preserve"><value>Ejecutar el script para la fila actual de la tabla (Alt+Z)</value></data>
+  <data name="Btn_Schleife" xml:space="preserve"><value>En bucle</value></data>
+  <data name="Tip_Schleife" xml:space="preserve"><value>Ejecutar el script para todas las filas a partir de la actual (Alt+L)</value></data>
+  <data name="Btn_Stop" xml:space="preserve"><value>STOP</value></data>
+  <data name="Tip_Stop" xml:space="preserve"><value>Cancelar (Alt+S; global: tecla Pausa o Ctrl+Alt+X)</value></data>
+  <data name="Btn_Aufzeichnen" xml:space="preserve"><value>Grabar</value></data>
+  <data name="Tip_Aufzeichnen" xml:space="preserve"><value>Graba en el script, como líneas k, lo que se teclea en el programa de destino (después de la línea del cursor).
+Antes se aplica «Espera al iniciar». Fin: 3× Ctrl o STOP. No se graban los clics ni las pausas.</value></data>
+  <data name="Chk_Vordergrund" xml:space="preserve"><value>siempre visible</value></data>
+  <data name="Lbl_GeheZu" xml:space="preserve"><value>Ir a la fila:</value></data>
+  <data name="Tip_GeheZu" xml:space="preserve"><value>Escriba un número de fila y pulse Intro</value></data>
+  <data name="Btn_Beenden" xml:space="preserve"><value>Salir</value></data>
+  <data name="Tip_Beenden" xml:space="preserve"><value>Cerrar el programa (Alt+B)</value></data>
+  <data name="Fuss_NotAus" xml:space="preserve"><value>PARADA DE EMERGENCIA: tecla Pausa o Ctrl+Alt+X</value></data>
+  <data name="Hilfe_Titel" xml:space="preserve"><value>Órdenes del script</value></data>
+  <data name="Taste_Enter" xml:space="preserve"><value>Intro</value></data>
+  <data name="Taste_Tab" xml:space="preserve"><value>TAB</value></data>
+  <data name="Taste_Pos1" xml:space="preserve"><value>Inicio</value></data>
+  <data name="Taste_Ende" xml:space="preserve"><value>Fin</value></data>
+  <data name="Taste_BildAuf" xml:space="preserve"><value>RePág</value></data>
+  <data name="Taste_BildAb" xml:space="preserve"><value>AvPág</value></data>
+  <data name="Taste_Links" xml:space="preserve"><value>izq.</value></data>
+  <data name="Taste_Rechts" xml:space="preserve"><value>der.</value></data>
+  <data name="Taste_Hoch" xml:space="preserve"><value>arriba</value></data>
+  <data name="Taste_Runter" xml:space="preserve"><value>abajo</value></data>
+  <data name="Taste_Einfg" xml:space="preserve"><value>Insert</value></data>
+  <data name="Taste_Entf" xml:space="preserve"><value>Supr</value></data>
+  <data name="Taste_Esc" xml:space="preserve"><value>ESC</value></data>
+  <data name="Taste_Rueck" xml:space="preserve"><value>Retroceso</value></data>
+  <data name="Taste_Shift" xml:space="preserve"><value>Mayús</value></data>
+  <data name="Taste_Strg" xml:space="preserve"><value>Ctrl</value></data>
+  <data name="Taste_Alt" xml:space="preserve"><value>Alt</value></data>
+  <data name="Tip_Umschalttaste" xml:space="preserve"><value>{0}  = {1} pulsada para la siguiente tecla, p. ej. {0}a</value></data>
+  <data name="Filter_Script" xml:space="preserve"><value>Archivo de órdenes (*.fil)|*.fil|Todos los archivos (*.*)|*.*</value></data>
+  <data name="Filter_Daten" xml:space="preserve"><value>Separado por tabuladores (*.txt;*.dat)|*.txt;*.dat|Todos los archivos (*.*)|*.*</value></data>
+  <data name="Filter_Text" xml:space="preserve"><value>Archivo de texto (*.txt)|*.txt</value></data>
+  <data name="Dlg_ScriptLaden" xml:space="preserve"><value>Cargar archivo de órdenes...</value></data>
+  <data name="Dlg_ScriptSpeichern" xml:space="preserve"><value>Guardar archivo de órdenes...</value></data>
+  <data name="Dlg_DatenLaden" xml:space="preserve"><value>Cargar archivo de datos...</value></data>
+  <data name="Dlg_DatenSpeichern" xml:space="preserve"><value>Guardar archivo de datos...</value></data>
+  <data name="Dlg_ExcelLaden" xml:space="preserve"><value>Cargar hoja de Excel...</value></data>
+  <data name="Dlg_ProtokollSpeichern" xml:space="preserve"><value>Guardar registro...</value></data>
+  <data name="Datei_Protokoll" xml:space="preserve"><value>HS-Winfiller-registro.txt</value></data>
+  <data name="Frage_ScriptAendern" xml:space="preserve"><value>Ha modificado el script de órdenes.
+¿Desea guardar los cambios?</value></data>
+  <data name="Frage_DatenAendern" xml:space="preserve"><value>Ha modificado la tabla de datos.
+¿Desea guardar los cambios?</value></data>
+  <data name="Titel_Aenderungen" xml:space="preserve"><value>¿Guardar los cambios?</value></data>
+  <data name="Frage_TabelleErsetzen" xml:space="preserve"><value>¿Sustituir la tabla de datos y descartar los cambios?</value></data>
+  <data name="Frage_ImportSpeichern" xml:space="preserve"><value>Tabla importada.
+¿Guardarla como archivo de texto?
+{0}</value></data>
+  <data name="Fehler_Laden" xml:space="preserve"><value>Error al cargar</value></data>
+  <data name="Fehler_Speichern" xml:space="preserve"><value>Error al guardar</value></data>
+  <data name="Fehler_Excel" xml:space="preserve"><value>Error al importar Excel</value></data>
+  <data name="Fehler_Aufzeichnung" xml:space="preserve"><value>Error de grabación</value></data>
+  <data name="Pos_Keine" xml:space="preserve"><value>Fila: - / columna: -   (no hay tabla de datos)</value></data>
+  <data name="Pos" xml:space="preserve"><value>Fila: {0} / columna: {1}   (tabla: {2} filas)</value></data>
+  <data name="Log_WarteStart" xml:space="preserve"><value>Espera al iniciar: {0} s ...</value></data>
+  <data name="Log_Schleife" xml:space="preserve"><value>=== Bucle desde la fila {0} ===</value></data>
+  <data name="Log_Zeile" xml:space="preserve"><value>=== Fila {0} ===</value></data>
+  <data name="Status_Haltepunkt" xml:space="preserve"><value>Punto de parada - última orden: {0}</value></data>
+  <data name="Status_AbbruchGrund" xml:space="preserve"><value>Cancelado: {0} - última orden: {1}</value></data>
+  <data name="Status_Abbruch" xml:space="preserve"><value>Cancelado - última orden: {0}</value></data>
+  <data name="Status_Fertig" xml:space="preserve"><value>Terminado - última orden: {0}</value></data>
+  <data name="Log_Aufzeichnung" xml:space="preserve"><value>=== Grabación ===</value></data>
+  <data name="Rec_StartetIn" xml:space="preserve"><value>La grabación empieza en {0} s … cambie al programa de destino</value></data>
+  <data name="Rec_Laeuft" xml:space="preserve"><value>Grabando  –  para terminar: 3× Ctrl (o STOP)</value></data>
+  <data name="Log_AufzeichnungEnde" xml:space="preserve"><value>Grabación terminada (líneas: {0})</value></data>
+  <data name="Log_Maus" xml:space="preserve"><value>Posición del ratón: {0}</value></data>
+  <data name="Msg_LetzteZeile" xml:space="preserve"><value>Se ha procesado la última fila de la tabla.</value></data>
+  <data name="Msg_Haltepunkt" xml:space="preserve"><value>Punto de parada alcanzado</value></data>
+  <data name="Err_Fenster" xml:space="preserve"><value>Ventana no encontrada ({0})</value></data>
+  <data name="Msg_Zeilennummer" xml:space="preserve"><value>Número de fila alcanzado ({0})</value></data>
+  <data name="Err_Sprungmarke" xml:space="preserve"><value>No se encuentra la etiqueta :{0}</value></data>
+  <data name="Err_Hook" xml:space="preserve"><value>No se pudo instalar el enlace de teclado (error Win32 {0}).</value></data>
+  <data name="Err_Tasten" xml:space="preserve"><value>No se pudieron enviar las teclas (error Win32 {0}). Si el programa de destino se ejecuta como administrador, HS-Winfiller+ también debe iniciarse como administrador.</value></data>
+</root>

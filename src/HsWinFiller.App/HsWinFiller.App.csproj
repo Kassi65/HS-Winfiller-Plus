@@ -10,7 +10,7 @@
     <AssemblyName>HS-WinfillerPlus</AssemblyName>
     <RootNamespace>HsWinFiller.App</RootNamespace>
     <AssemblyTitle>HS-Winfiller+</AssemblyTitle>
-    <Description>Tastatur-Makro-Abspieler</Description>
+    <Description>Keyboard macro player</Description>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>app.ico</ApplicationIcon>
   </PropertyGroup>

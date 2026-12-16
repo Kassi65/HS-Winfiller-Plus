@@ -9,15 +9,10 @@ using System.Windows.Interop;
 using System.Windows.Threading;
 using ICSharpCode.AvalonEdit.Rendering;
 using HsWinFiller.Windows;
+using static HsWinFiller.Core.Texte;
 using Wpf.Ui.Controls;
 
 namespace HsWinFiller.App;
-
-internal static class MainViewModelInfo
-{
-    public static string Footer { get; } =
-        MainViewModel.VersionText + "   |   NOT-AUS: Taste Pause oder Strg+Alt+X";
-}
 
 internal sealed class BoolToVisibility : IValueConverter
 {
@@ -46,7 +41,12 @@ public partial class MainWindow : FluentWindow
         DataContext = _vm;
         InitializeComponent();
 
-        ThemeBox.ItemsSource = MainViewModel.ThemeLabels;
+        ThemeBox.ItemsSource = _vm.ThemeChoices;
+        _vm.LanguageChanged += () =>
+        {
+            BuildKeyPalette();
+            Editor.TextArea.TextView.Redraw();
+        };
         AppLogo.Source = LoadLargestIconFrame();
         Editor.TextArea.TextView.LineTransformers.Add(new ScriptColorizer());
         Editor.TextArea.TextView.BackgroundRenderers.Add(_lineHighlighter);
@@ -76,8 +76,7 @@ public partial class MainWindow : FluentWindow
         };
 
         ThemeHelper.Apply(_vm.ThemeName);
-        var args = Environment.GetCommandLineArgs();
-        _vm.Startup(args.Length > 1 ? args[1] : null);
+        _vm.Startup(App.ScriptArgument);
         Loaded += (_, _) => SelectGridRow();
         Closing += OnClosing;
     }
@@ -163,6 +162,20 @@ public partial class MainWindow : FluentWindow
     private void OnHelp(object sender, RoutedEventArgs e) => new HelpWindow { Owner = this }.Show();
 
     private void OnExit(object sender, RoutedEventArgs e) => Close();
+
+    /// <summary>Sprachmenü unter der Weltkugel; die aktuelle Wahl ist angehakt.</summary>
+    private void OnLanguage(object sender, RoutedEventArgs e)
+    {
+        var menu = new ContextMenu { PlacementTarget = (UIElement)sender, Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom };
+        for (int i = 0; i < _vm.LanguageChoices.Count; i++)
+        {
+            int index = i;
+            var item = new System.Windows.Controls.MenuItem { Header = _vm.LanguageChoices[i].Label, IsCheckable = true, IsChecked = i == _vm.LanguageIndex };
+            item.Click += (_, _) => _vm.LanguageIndex = index;
+            menu.Items.Add(item);
+        }
+        menu.IsOpen = true;
+    }
 
     /// <summary>Größte Auflösung aus app.ico (ein Image zeigt sonst nur das erste, kleinste Bild).</summary>
     private static System.Windows.Media.ImageSource LoadLargestIconFrame()
@@ -294,16 +307,17 @@ public partial class MainWindow : FluentWindow
         // Beschriftung und eingefügter Code wie im Original, ergänzt um weitere Funktionstasten
         (string Label, string Code, bool Modifier)[] keys =
         [
-            ("Enter", "{ENTER}", false), ("TAB", "{TAB}", false), ("Pos1", "{HOME}", false), ("Ende", "{END}", false),
-            ("Bild ↑", "{PGUP}", false), ("Bild ↓", "{PGDN}", false), ("links", "{LEFT}", false), ("rechts", "{RIGHT}", false),
-            ("hoch", "{UP}", false), ("runter", "{DOWN}", false), ("Einfg", "{INSERT}", false), ("Entf", "{DEL}", false),
-            ("ESC", "{ESC}", false), ("Rück", "{BS}", false),
+            (T("Taste_Enter"), "{ENTER}", false), (T("Taste_Tab"), "{TAB}", false), (T("Taste_Pos1"), "{HOME}", false), (T("Taste_Ende"), "{END}", false),
+            (T("Taste_BildAuf"), "{PGUP}", false), (T("Taste_BildAb"), "{PGDN}", false), (T("Taste_Links"), "{LEFT}", false), (T("Taste_Rechts"), "{RIGHT}", false),
+            (T("Taste_Hoch"), "{UP}", false), (T("Taste_Runter"), "{DOWN}", false), (T("Taste_Einfg"), "{INSERT}", false), (T("Taste_Entf"), "{DEL}", false),
+            (T("Taste_Esc"), "{ESC}", false), (T("Taste_Rueck"), "{BS}", false),
             ("F1", "{F1}", false), ("F2", "{F2}", false), ("F3", "{F3}", false), ("F4", "{F4}", false), ("F5", "{F5}", false),
             ("F6", "{F6}", false), ("F7", "{F7}", false), ("F8", "{F8}", false), ("F9", "{F9}", false), ("F10", "{F10}", false),
             ("F11", "{F11}", false), ("F12", "{F12}", false),
             ("+", "{+}", false), ("%", "{%}", false), ("^", "{^}", false), ("~", "{~}", false), ("{", "{{}", false), ("}", "{}}", false),
-            ("Shift", "+", true), ("Strg", "^", true), ("Alt", "%", true),
+            (T("Taste_Shift"), "+", true), (T("Taste_Strg"), "^", true), (T("Taste_Alt"), "%", true),
         ];
+        KeyPalette.Children.Clear();
         foreach (var (label, code, modifier) in keys)
         {
             var b = new Wpf.Ui.Controls.Button
@@ -312,7 +326,7 @@ public partial class MainWindow : FluentWindow
                 Margin = new Thickness(0, 0, 4, 4),
                 MinWidth = 48,
                 Padding = new Thickness(8, 3, 8, 3),
-                ToolTip = modifier ? $"{code}  = {label} gedrückt für die nächste Taste, z.B. {code}a" : code,
+                ToolTip = modifier ? F("Tip_Umschalttaste", code, label) : code,
                 Appearance = modifier ? ControlAppearance.Caution : ControlAppearance.Secondary,
                 Focusable = false,
             };
