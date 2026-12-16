@@ -57,3 +57,5 @@ Die veröffentlichte Datei `publish/HS-WinfillerPlus.exe` wird für die Weiterga
 ## Lizenz
 
 [MIT](LICENSE) © 2000–2026 HubeSoft
+
+Programmseite: [hubesoft.de/projekte/hs-winfiller-plus](https://hubesoft.de/projekte/hs-winfiller-plus/)

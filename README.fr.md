@@ -57,3 +57,5 @@ Le fichier publié `publish/HS-WinfillerPlus.exe` est renommé en `HS-Winfiller+
 ## Licence
 
 [MIT](LICENSE) © 2000–2026 HubeSoft
+
+Page du programme : [hubesoft.de/projekte/hs-winfiller-plus](https://hubesoft.de/projekte/hs-winfiller-plus/)
