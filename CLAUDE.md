@@ -43,7 +43,7 @@ Das Repo befindet sich in der Umstellung von VB6 auf C# / .NET 10 / WPF (Fluent-
 - `tests/HsWinFiller.Tests` – xUnit-Tests (Fakes in `InterpreterTests.cs`)
 - `src/HsWinFiller.Windows` – Win32-Implementierungen: `Win32Keyboard` (SendInput; die SendKeys-Syntax parst `Core/SendKeysParser`), `Win32Mouse` (rechnet die alten, DPI-unbewussten Scriptkoordinaten mit dem System-DPI-Faktor um), `Win32WindowService` (trifft nie die eigenen Fenster), `ProcessLauncher`, `KeyboardHook` (globaler WH_KEYBOARD_LL-Hook für die Aufzeichnung; ignoriert injizierte Eingaben und die eigenen Fenster, ToUnicodeEx mit No-State-Change-Flag, setzt Tottasten zusammen), `RegistrySettings` (HKCU\Software\HS-Winfiller+; einmalige Übernahme der letzten Dateipfade aus dem VB6-Schlüssel)
 - `src/HsWinFiller.App` – WPF + WPF-UI (Fluent/Mica, hell/dunkel) + AvalonEdit; `MainViewModel` enthält die gesamte Oberflächenlogik (CommunityToolkit.Mvvm), Dialoge laufen über `IDialogs`. Die Assembly heißt `HS-WinfillerPlus` (ein `+` im Assembly-Namen macht die WPF-Pack-URIs kaputt); der überall angezeigte Produktname ist „HS-Winfiller+“. Globaler Not-Aus: Pause oder Strg+Alt+X.
-- Die Versionierung ist automatisch: `Directory.Build.props` setzt bei jedem Build `4.1.<(Jahr-2026)*366 + Tag im Jahr>.<Minute des Tages>` (Major/Minor dort ändern).
+- Versionierung von Hand und dreistellig: `<Version>` in `Directory.Build.props` (z. B. 4.2.0). Ein kleines Release erhöht die letzte Stelle (4.2.1, 4.2.2 …); keine Build- oder Revisionsnummern. Dabei auch die Kopfzeile der `README*.txt` anpassen, die Anleitungen mit `make-manual.py <version>` neu erzeugen; GitHub-Tag `v<Version>`.
 
 ## Ablauf eines Laufs
 

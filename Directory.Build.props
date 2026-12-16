@@ -1,16 +1,11 @@
 <Project>
 
   <!--
-    Automatische Versionierung: Major.Minor werden hier gepflegt, Build und Revision ergeben sich bei
-    jedem Build aus dem Datum (Build = (Jahr - 2026) * 366 + Tag im Jahr, Revision = Minute des Tages).
-    Beispiel: 4.1.328.845 (24.11.2026, 14:05 Uhr)
+    Feste, dreistellige Version. Ein kleines Release erhöht die letzte Stelle (4.2.0 → 4.2.1 → 4.2.2).
+    Keine automatischen Build- oder Revisionsnummern. Nur hier ändern.
   -->
   <PropertyGroup>
-    <HsMajor>4</HsMajor>
-    <HsMinor>1</HsMinor>
-    <HsBuild>$([MSBuild]::Add($([MSBuild]::Multiply($([MSBuild]::Subtract($([System.DateTime]::Now.Year), 2026)), 366)), $([System.DateTime]::Now.DayOfYear)))</HsBuild>
-    <HsRevision>$([System.Math]::Floor($([System.DateTime]::Now.TimeOfDay.TotalMinutes)))</HsRevision>
-    <Version>$(HsMajor).$(HsMinor).$(HsBuild).$(HsRevision)</Version>
+    <Version>4.2.0</Version>
     <AssemblyVersion>$(Version)</AssemblyVersion>
     <FileVersion>$(Version)</FileVersion>
     <InformationalVersion>$(Version)</InformationalVersion>

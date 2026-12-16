@@ -86,7 +86,7 @@ public sealed partial class MainViewModel : ObservableObject, IUserNotifier
     }
 
     public static string VersionText { get; } =
-        $"{AppName}  v{Assembly.GetExecutingAssembly().GetName().Version}  ©  HubeSoft";
+        $"{AppName}  v{Assembly.GetExecutingAssembly().GetName().Version!.ToString(3)}  ©  HubeSoft";
 
     public ObservableCollection<string> Log { get; } = [];
 
