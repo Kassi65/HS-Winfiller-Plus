@@ -1,5 +1,5 @@
 HS-Winfiller+  –  Reproductor de macros de teclado
-Versión 4.1                                   © HubeSoft 2000-2026
+Versión 4.2.0                                 © HubeSoft 2000-2026
 ====================================================================
 English: README.txt   Deutsch: README.de.txt   Français: README.fr.txt
 

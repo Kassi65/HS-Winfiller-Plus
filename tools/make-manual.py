@@ -1,8 +1,8 @@
 """Erzeugt die Programm-Anleitung als PDF, je Sprache eine Datei in docs/.
 
 Aufruf (aus dem Repository-Wurzelverzeichnis):
-    python tools/make-manual.py 4.1.350.646              alle Sprachen
-    python tools/make-manual.py 4.1.350.646 de fr        nur diese Sprachen
+    python tools/make-manual.py 4.2.0              alle Sprachen
+    python tools/make-manual.py 4.2.0 de fr        nur diese Sprachen
 
 Aufbau: diese Datei legt Gliederung und Reihenfolge fest, die Texte stehen in
 tools/manual/<sprache>.py, Schriften und Bausteine in tools/manual/layout.py.
@@ -194,6 +194,6 @@ def anleitung(sprache, version):
 
 
 if __name__ == "__main__":
-    fassung = sys.argv[1] if len(sys.argv) > 1 else "4.1"
+    fassung = sys.argv[1] if len(sys.argv) > 1 else "4.2.0"
     for s in sys.argv[2:] or SPRACHEN:
         anleitung(s, fassung)
