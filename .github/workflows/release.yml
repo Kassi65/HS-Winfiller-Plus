@@ -1,0 +1,100 @@
+# Baut HS-Winfiller+ auf einem GitHub-Runner und signiert es über SignPath (kostenlos für Open Source).
+# Ablauf: Tests → portable Einzeldatei-EXE → signieren → ZIP mit EXE, ReadMe-Dateien und Anleitungen.
+# Signiert wird nur, wenn die Repository-Variable SIGNPATH_ORGANIZATION_ID und das Secret
+# SIGNPATH_API_TOKEN gesetzt sind; sonst entsteht ein unsigniertes Paket (zum Testen des Builds).
+# Ein Tag v* legt zusätzlich einen Release-Entwurf mit dem ZIP an.
+name: Release
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write   # Release-Entwurf anlegen
+  actions: read     # SignPath liest die hochgeladenen Artefakte
+
+env:
+  SIGNPATH_PROJECT: HS-Winfiller-Plus
+  SIGNPATH_POLICY: release-signing
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Tests
+        run: dotnet test --nologo -v quiet
+
+      - name: Portable EXE
+        shell: pwsh
+        run: |
+          dotnet publish src/HsWinFiller.App -c Release -r win-x64 -o publish --nologo
+          if ($LASTEXITCODE) { throw "dotnet publish fehlgeschlagen ($LASTEXITCODE)" }
+          New-Item -ItemType Directory paket | Out-Null
+          Copy-Item publish\HS-WinfillerPlus.exe 'paket\HS-Winfiller+.exe'
+          Copy-Item README.txt, README.de.txt, README.es.txt, README.fr.txt, docs\*.pdf paket\
+          $v = (Get-Item 'paket\HS-Winfiller+.exe').VersionInfo.ProductVersion
+          "VERSION=$v" >> $env:GITHUB_ENV
+          Write-Host "Version $v"; Get-ChildItem paket -Name
+
+      - name: Paket hochladen (unsigniert)
+        id: paket
+        uses: actions/upload-artifact@v7
+        with:
+          name: paket-unsigniert
+          path: paket/
+
+      - name: EXE signieren
+        if: vars.SIGNPATH_ORGANIZATION_ID != ''
+        uses: signpath/github-action-submit-signing-request@v3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ env.SIGNPATH_PROJECT }}
+          signing-policy-slug: ${{ env.SIGNPATH_POLICY }}
+          artifact-configuration-slug: programm
+          github-artifact-id: ${{ steps.paket.outputs.artifact-id }}
+          wait-for-completion: true
+          output-artifact-directory: signiert
+          parameters: |
+            version: "${{ env.VERSION }}"
+
+      - name: Signiertes Paket übernehmen
+        if: vars.SIGNPATH_ORGANIZATION_ID != ''
+        shell: pwsh
+        run: |
+          Remove-Item paket -Recurse -Force
+          Copy-Item signiert paket -Recurse
+          (Get-AuthenticodeSignature 'paket\HS-Winfiller+.exe').Status
+
+      - name: ZIP erstellen
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory dist | Out-Null
+          Compress-Archive -Path paket\* -DestinationPath "dist\HS-Winfiller-Plus-$env:VERSION-win-x64.zip"
+
+      - name: ZIP hochladen
+        uses: actions/upload-artifact@v7
+        with:
+          name: HS-Winfiller-Plus-${{ env.VERSION }}
+          path: dist/*.zip
+
+      - name: Release-Entwurf anlegen
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = '${{ github.ref_name }}'
+          gh release view $tag *> $null
+          if ($LASTEXITCODE) {
+            $notes = "Code signing policy: https://github.com/${{ github.repository }}#code-signing-policy"
+            gh release create $tag --draft --verify-tag --title "HS-Winfiller+ $env:VERSION" --notes $notes
+          }
+          gh release upload $tag (Get-ChildItem dist\*.zip).FullName --clobber
