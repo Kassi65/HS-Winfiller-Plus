@@ -1,4 +1,5 @@
-param([string]$IcoPath, [string]$PreviewPath)
+# Optional -LogoPath: dasselbe Motiv als Projekt-Logo (PNG, Standard 512 px, z. B. für SourceForge)
+param([string]$IcoPath, [string]$PreviewPath, [string]$LogoPath, [int]$LogoSize = 512)
 Add-Type -AssemblyName System.Drawing
 $ErrorActionPreference = 'Stop'
 
@@ -196,3 +197,16 @@ foreach ($s in 128, 64, 48, 32, 24, 16) {
 }
 $prev.Save($PreviewPath, [System.Drawing.Imaging.ImageFormat]::Png)
 "ok $((Get-Item $IcoPath).Length) bytes"
+
+if ($LogoPath) {
+    # Motiv direkt in der Zielgröße zeichnen (nicht hochskalieren)
+    $logo = New-Object System.Drawing.Bitmap $LogoSize, $LogoSize
+    $g = [System.Drawing.Graphics]::FromImage($logo)
+    $g.Clear([System.Drawing.Color]::Transparent)
+    $g.ScaleTransform($LogoSize / 256, $LogoSize / 256)
+    Draw $g $true
+    $g.Dispose()
+    $logo.Save([System.IO.Path]::GetFullPath($LogoPath), [System.Drawing.Imaging.ImageFormat]::Png)
+    $logo.Dispose()
+    "Logo: $([System.IO.Path]::GetFullPath($LogoPath))"
+}
