@@ -54,17 +54,6 @@ The published file `publish/HS-WinfillerPlus.exe` is renamed to `HS-Winfiller+.e
 | `tests/HsWinFiller.Tests` | xUnit tests for the core |
 | `tools/` | Example scripts, generation of the manuals, screenshots and icon |
 
-## Code signing policy
-
-Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).
-
-- Committers and reviewers: [Kassi65](https://github.com/Kassi65)
-- Approvers: [Kassi65](https://github.com/Kassi65)
-
-The program is built from this repository by GitHub Actions ([release.yml](.github/workflows/release.yml)) and signed through SignPath; every signing request is approved manually.
-
-Privacy policy: This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it.
-
 ## Licence
 
 [MIT](LICENSE) © 2000–2026 HubeSoft

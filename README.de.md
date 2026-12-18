@@ -54,17 +54,6 @@ Die veröffentlichte Datei `publish/HS-WinfillerPlus.exe` wird für die Weiterga
 | `tests/HsWinFiller.Tests` | xUnit-Tests für den Kern |
 | `tools/` | Beispiel-Script, Erzeugung von Anleitung, Screenshot und Icon |
 
-## Code signing policy
-
-Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).
-
-- Committers and reviewers: [Kassi65](https://github.com/Kassi65)
-- Approvers: [Kassi65](https://github.com/Kassi65)
-
-Das Programm wird von GitHub Actions aus diesem Repository gebaut ([release.yml](.github/workflows/release.yml)) und über SignPath signiert; jede Signierung wird von Hand freigegeben.
-
-Datenschutz: Das Programm überträgt keine Daten an andere Systeme im Netzwerk, außer der Benutzer oder die Person, die es installiert oder bedient, verlangt das ausdrücklich. (Original: „This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it.“)
-
 ## Lizenz
 
 [MIT](LICENSE) © 2000–2026 HubeSoft
